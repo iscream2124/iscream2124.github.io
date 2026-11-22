@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>시험지 손글씨 100% 제거 스튜디오</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --panel: #1e293b;
+    --panel-2: #273449;
+    --border: #334155;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent-2: #22c55e;
+    --danger: #f43f5e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  header {
+    padding: 14px 18px;
+    background: rgba(15, 23, 42, 0.9);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    backdrop-filter: blur(8px);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 16px;
+  }
+  .badge {
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.15);
+    color: var(--accent);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    font-weight: 600;
+  }
+  main {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: 16px;
+    padding: 16px;
+    max-width: 1480px;
+    width: 100%;
+    margin: 0 auto;
+  }
+  @media (max-width: 960px) {
+    main { grid-template-columns: 1fr; padding: 12px; }
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+  }
+  .sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .section-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin: 0 0 10px 0;
+  }
+  .upload-box {
+    border: 2px dashed #475569;
+    border-radius: 12px;
+    padding: 20px 14px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: rgba(15, 23, 42, 0.45);
+  }
+  .upload-box:hover, .upload-box.dragover {
+    border-color: var(--accent);
+    background: rgba(56, 189, 248, 0.08);
+  }
+  .upload-box strong { display: block; font-size: 14px; margin-bottom: 4px; }
+  .upload-box span { font-size: 12px; color: var(--muted); }
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    background: var(--bg);
+    padding: 4px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+  }
+  .tab-btn {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    padding: 8px 6px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .tab-btn.active {
+    background: var(--panel-2);
+    color: var(--text);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+  }
+  .control-row {
+    margin-bottom: 12px;
+  }
+  .control-row label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    margin-bottom: 5px;
+    color: #e2e8f0;
+  }
+  .control-row label span {
+    color: var(--accent);
+    font-weight: 600;
+  }
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--accent);
+  }
+  input[type="text"], input[type="password"] {
+    width: 100%;
+    padding: 9px 11px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 13px;
+  }
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    padding: 6px 0;
+  }
+  .btn {
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: 10px;
+    border: none;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: opacity 0.15s, transform 0.08s;
+  }
+  .btn:active { transform: scale(0.99); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-primary { background: var(--accent); color: #082f49; }
+  .btn-success { background: var(--accent-2); color: #052e16; }
+  .btn-secondary { background: var(--panel-2); color: var(--text); border: 1px solid var(--border); }
+  .btn-danger { background: rgba(244, 63, 94, 0.15); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.35); }
+  .btn-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .workspace {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .tool-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .pill-btn {
+    padding: 7px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .pill-btn.active {
+    background: rgba(56, 189, 248, 0.15);
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+  .canvas-stage {
+    position: relative;
+    background: #090d16;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    min-height: 520px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    touch-action: none;
+  }
+  .empty-state {
+    text-align: center;
+    color: var(--muted);
+    padding: 40px 20px;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .compare-wrap {
+    position: relative;
+    max-width: 100%;
+    max-height: 75vh;
+    user-select: none;
+    display: none;
+  }
+  .compare-wrap canvas {
+    display: block;
+    max-width: 100%;
+    max-height: 75vh;
+    width: auto;
+    height: auto;
+    border-radius: 6px;
+  }
+  #origCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+  }
+  #splitLine {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--accent);
+    pointer-events: none;
+    box-shadow: 0 0 8px rgba(56, 189, 248, 0.8);
+  }
+  #splitKnob {
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #082f49;
+    font-weight: 900;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.4);
+  }
+  .status-bar {
+    font-size: 12px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .hint {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.5;
+    margin-top: 6px;
+  }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <span>🧹 시험지 손글씨 100% 제거 스튜디오</span>
+    <span class="badge">로컬 · 5090 · AI 3모드</span>
+  </div>
+  <div style="font-size:12px; color:var(--muted);">설치 없이 브라우저에서 즉시 실행</div>
+</header>
+
+<main>
+  <!-- 왼쪽 제어 패널 -->
+  <div class="sidebar">
+    <div class="card">
+      <h2 class="section-title">1. 시험지 사진 불러오기</h2>
+      <div class="upload-box" id="dropZone">
+        <strong>📷 사진 선택 또는 끌어다 놓기</strong>
+        <span>원본(고화질)일수록 연필/인쇄 분리가 정확합니다</span>
+        <input type="file" id="fileInput" accept="image/*" class="hidden" />
+      </div>
+      <div id="imgMeta" class="hint" style="margin-top:8px;"></div>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">2. 복원 엔진 선택</h2>
+      <div class="tabs">
+        <button class="tab-btn active" data-mode="local">로컬 엔진</button>
+        <button class="tab-btn" data-mode="gpu5090">5090 서버</button>
+        <button class="tab-btn" data-mode="openai">OpenAI API</button>
+      </div>
+
+      <!-- 모드 A: 브라우저 내장 로컬 엔진 -->
+      <div id="pane-local">
+        <div class="control-row">
+          <label>연필/흐린 필기 제거 감도 <span id="val-pencil">58</span></label>
+          <input type="range" id="opt-pencil" min="15" max="95" value="58" />
+        </div>
+        <div class="control-row">
+          <label>조명·그림자 평탄화 강도 <span id="val-illum">80</span></label>
+          <input type="range" id="opt-illum" min="0" max="100" value="80" />
+        </div>
+        <div class="toggle-row">
+          <span>🔴 빨간펜·파란펜·형광펜 즉시 제거</span>
+          <input type="checkbox" id="opt-color" checked />
+        </div>
+        <div class="toggle-row">
+          <span>📄 종이 배경 순백화 (스캔 효과)</span>
+          <input type="checkbox" id="opt-whiten" checked />
+        </div>
+        <p class="hint">API·서버 없이 내 기기에서 100% 무료로 즉시 실행됩니다. 남는 자국은 오른쪽 <b>지우개 브러시</b>로 1초 만에 닦아낼 수 있어요.</p>
+      </div>
+
+      <!-- 모드 B: 5090 로컬 서버 연동 -->
+      <div id="pane-gpu5090" class="hidden">
+        <div class="control-row">
+          <label>5090 Gradio / API 서버 주소</label>
+          <input type="text" id="gpu-url" value="http://127.0.0.1:7860" placeholder="http://192.168.0.x:7860" />
+        </div>
+        <p class="hint">5090 PC에서 <code>run_ui.bat</code>을 켠 뒤 주소를 연결하거나, 같은 PC 브라우저에서 열어 LaMa GPU 추론을 바로 호출합니다.</p>
+      </div>
+
+      <!-- 모드 C: OpenAI 이미지 편집 API -->
+      <div id="pane-openai" class="hidden">
+        <div class="control-row">
+          <label>OpenAI API Key (브라우저에만 저장)</label>
+          <input type="password" id="openai-key" placeholder="sk-proj-..." />
+        </div>
+        <p class="hint">방금 테스트한 AI 편집(gpt-image-1)을 브라우저에서 직접 호출합니다. 키는 내 브라우저 밖 서버로 저장되지 않습니다.</p>
+      </div>
+
+      <button class="btn btn-primary" id="runBtn" disabled style="margin-top:10px;">✨ 손글씨 제거 실행</button>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">3. 저장 &amp; 마무리</h2>
+      <div class="btn-grid">
+        <button class="btn btn-success" id="downloadBtn" disabled>💾 PNG 저장</button>
+        <button class="btn btn-secondary" id="printBtn" disabled>🖨️ PDF/인쇄</button>
+      </div>
+      <button class="btn btn-danger" id="resetBtn" disabled style="margin-top:8px;">↩️ 원본으로 되돌리기</button>
+    </div>
+  </div>
+
+  <!-- 오른쪽 작업 캔버스 -->
+  <div class="workspace card">
+    <div class="toolbar">
+      <div class="tool-group">
+        <button class="pill-btn active" id="viewCompareBtn">↔️ 전/후 비교</button>
+        <button class="pill-btn" id="viewBrushBtn">🧽 지우개 브러시 (남은 자국 닦기)</button>
+      </div>
+      <div class="tool-group hidden" id="brushControls">
+        <label style="font-size:12px; color:var(--muted);">브러시 크기 <b id="val-brush">24</b>px</label>
+        <input type="range" id="brushSize" min="6" max="80" value="24" style="width:110px;" />
+        <button class="pill-btn" id="undoBrushBtn">되돌리기</button>
+      </div>
+    </div>
+
+    <div class="canvas-stage" id="stage">
+      <div class="empty-state" id="emptyState">
+        왼쪽에서 시험지 사진을 올리면 바로 시작할 수 있어요.<br />
+        로컬 엔진은 <b>0.5초 만에</b> 그림자를 펴고 색펜/연필을 분리합니다.
+      </div>
+      <div class="compare-wrap" id="compareWrap">
+        <canvas id="outCanvas"></canvas>
+        <canvas id="origCanvas"></canvas>
+        <div id="splitLine"><div id="splitKnob">↔</div></div>
+      </div>
+    </div>
+
+    <div class="status-bar">
+      <span id="statusText">대기 중</span>
+      <span id="hintRight">드래그해서 원본/결과를 비교하세요</span>
+    </div>
+  </div>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const fileInput = $('fileInput');
+  const dropZone = $('dropZone');
+  const runBtn = $('runBtn');
+  const downloadBtn = $('downloadBtn');
+  const printBtn = $('printBtn');
+  const resetBtn = $('resetBtn');
+  const outCanvas = $('outCanvas');
+  const origCanvas = $('origCanvas');
+  const outCtx = outCanvas.getContext('2d', { willReadFrequently: true });
+  const origCtx = origCanvas.getContext('2d', { willReadFrequently: true });
+  const compareWrap = $('compareWrap');
+  const emptyState = $('emptyState');
+  const splitLine = $('splitLine');
+  const statusText = $('statusText');
+  const imgMeta = $('imgMeta');
+
+  let currentMode = 'local';
+  let viewMode = 'compare'; // 'compare' | 'brush'
+  let splitRatio = 0.5;
+  let origImageData = null;
+  let undoStack = [];
+  let isDrawing = false;
+  let isDraggingSplit = false;
+  let uploadedFile = null;
+
+  // 저장된 API 키 복원
+  const savedKey = localStorage.getItem('exam_openai_key');
+  if (savedKey) $('openai-key').value = savedKey;
+  $('openai-key').addEventListener('change', (e) => {
+    localStorage.setItem('exam_openai_key', e.target.value.trim());
+  });
+
+  // 탭 전환
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentMode = btn.dataset.mode;
+      ['local', 'gpu5090', 'openai'].forEach(m => {
+        $('pane-' + m).classList.toggle('hidden', m !== currentMode);
+      });
+    });
+  });
+
+  // 슬라이더 표시
+  $('opt-pencil').oninput = (e) => { $('val-pencil').textContent = e.target.value; };
+  $('opt-illum').oninput = (e) => { $('val-illum').textContent = e.target.value; };
+  $('brushSize').oninput = (e) => { $('val-brush').textContent = e.target.value; };
+
+  // 파일 업로드
+  dropZone.addEventListener('click', () => fileInput.click());
+  dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('dragover'); });
+  dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+  dropZone.addEventListener('drop', (e) => {
+    e.preventDefault();
+    dropZone.classList.remove('dragover');
+    if (e.dataTransfer.files[0]) loadFile(e.dataTransfer.files[0]);
+  });
+  fileInput.addEventListener('change', (e) => {
+    if (e.target.files[0]) loadFile(e.target.files[0]);
+  });
+
+  function loadFile(file) {
+    uploadedFile = file;
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      const maxDim = 2400;
+      let w = img.width, h = img.height;
+      if (Math.max(w, h) > maxDim) {
+        const s = maxDim / Math.max(w, h);
+        w = Math.round(w * s);
+        h = Math.round(h * s);
+      }
+      outCanvas.width = origCanvas.width = w;
+      outCanvas.height = origCanvas.height = h;
+      origCtx.drawImage(img, 0, 0, w, h);
+      outCtx.drawImage(img, 0, 0, w, h);
+      origImageData = origCtx.getImageData(0, 0, w, h);
+      undoStack = [];
+
+      emptyState.classList.add('hidden');
+      compareWrap.style.display = 'block';
+      runBtn.disabled = false;
+      downloadBtn.disabled = false;
+      printBtn.disabled = false;
+      resetBtn.disabled = false;
+
+      const warn = Math.max(img.width, img.height) < 1500
+        ? ' ⚠️ 해상도가 낮아 진한 연필이 인쇄와 겹칠 수 있습니다.'
+        : ' ✅ 고해상도 원본입니다.';
+      imgMeta.textContent = `해상도: ${img.width}×${img.height}px` + warn;
+      statusText.textContent = '이미지 준비 완료 — [손글씨 제거 실행]을 눌러주세요.';
+      updateSplit(0.5);
+      URL.revokeObjectURL(url);
+    };
+    img.src = url;
+  }
+
+  function updateSplit(ratio) {
+    splitRatio = Math.max(0, Math.min(1, ratio));
+    const pct = (splitRatio * 100).toFixed(2) + '%';
+    if (viewMode === 'compare') {
+      origCanvas.style.display = 'block';
+      origCanvas.style.clipPath = `inset(0 ${100 - splitRatio * 100}% 0 0)`;
+      splitLine.style.display = 'block';
+      splitLine.style.left = pct;
+    } else {
+      origCanvas.style.display = 'none';
+      splitLine.style.display = 'none';
+    }
+  }
+
+  // 보기 모드 전환
+  $('viewCompareBtn').addEventListener('click', () => {
+    viewMode = 'compare';
+    $('viewCompareBtn').classList.add('active');
+    $('viewBrushBtn').classList.remove('active');
+    $('brushControls').classList.add('hidden');
+    $('hintRight').textContent = '드래그해서 원본/결과를 비교하세요';
+    updateSplit(splitRatio);
+  });
+
+  $('viewBrushBtn').addEventListener('click', () => {
+    viewMode = 'brush';
+    $('viewBrushBtn').classList.add('active');
+    $('viewCompareBtn').classList.remove('active');
+    $('brushControls').classList.remove('hidden');
+    $('hintRight').textContent = '남은 연필/자국 위를 문질러 지우세요';
+    updateSplit(0);
+  });
+
+  // 캔버스 인터랙션 (비교 슬라이더 + 지우개 브러시)
+  function getCanvasPos(e) {
+    const rect = outCanvas.getBoundingClientRect();
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    return {
+      rx: (clientX - rect.left) / rect.width,
+      x: ((clientX - rect.left) / rect.width) * outCanvas.width,
+      y: ((clientY - rect.top) / rect.height) * outCanvas.height
+    };
+  }
+
+  function eraseAt(cx, cy, radius) {
+    const w = outCanvas.width, h = outCanvas.height;
+    const r = Math.round(radius);
+    const x0 = Math.max(0, Math.round(cx - r));
+    const y0 = Math.max(0, Math.round(cy - r));
+    const x1 = Math.min(w - 1, Math.round(cx + r));
+    const y1 = Math.min(h - 1, Math.round(cy + r));
+    const bw = x1 - x0 + 1, bh = y1 - y0 + 1;
+    if (bw <= 0 || bh <= 0) return;
+
+    // 주변 바깥쪽 링에서 가장 밝은(종이색) 평균 색상 샘플링
+    const pad = Math.min(12, Math.max(4, Math.round(r * 0.4)));
+    const sx0 = Math.max(0, x0 - pad), sy0 = Math.max(0, y0 - pad);
+    const sx1 = Math.min(w - 1, x1 + pad), sy1 = Math.min(h - 1, y1 + pad);
+    const sData = outCtx.getImageData(sx0, sy0, sx1 - sx0 + 1, sy1 - sy0 + 1).data;
+    const vals = [];
+    for (let i = 0; i < sData.length; i += 4) {
+      const lum = sData[i] * 0.299 + sData[i+1] * 0.587 + sData[i+2] * 0.114;
+      vals.push({ lum, r: sData[i], g: sData[i+1], b: sData[i+2] });
+    }
+    vals.sort((a, b) => b.lum - a.lum);
+    const topN = Math.max(1, Math.floor(vals.length * 0.25));
+    let rr = 0, gg = 0, bb = 0;
+    for (let i = 0; i < topN; i++) { rr += vals[i].r; gg += vals[i].g; bb += vals[i].b; }
+    rr = Math.round(rr / topN); gg = Math.round(gg / topN); bb = Math.round(bb / topN);
+
+    const imgData = outCtx.getImageData(x0, y0, bw, bh);
+    const d = imgData.data;
+    for (let py = 0; py < bh; py++) {
+      for (let px = 0; px < bw; px++) {
+        const dx = (x0 + px) - cx;
+        const dy = (y0 + py) - cy;
+        const dist = Math.hypot(dx, dy);
+        if (dist <= r) {
+          const alpha = dist < r * 0.7 ? 1 : Math.max(0, (r - dist) / (r * 0.3));
+          const idx = (py * bw + px) * 4;
+          d[idx]     = Math.round(d[idx]     * (1 - alpha) + rr * alpha);
+          d[idx + 1] = Math.round(d[idx + 1] * (1 - alpha) + gg * alpha);
+          d[idx + 2] = Math.round(d[idx + 2] * (1 - alpha) + bb * alpha);
+        }
+      }
+    }
+    outCtx.putImageData(imgData, x0, y0);
+  }
+
+  compareWrap.addEventListener('pointerdown', (e) => {
+    const pos = getCanvasPos(e);
+    if (viewMode === 'compare') {
+      isDraggingSplit = true;
+      updateSplit(pos.rx);
+    } else {
+      undoStack.push(outCtx.getImageData(0, 0, outCanvas.width, outCanvas.height));
+      if (undoStack.length > 15) undoStack.shift();
+      isDrawing = true;
+      eraseAt(pos.x, pos.y, Number($('brushSize').value));
+    }
+  });
+  window.addEventListener('pointermove', (e) => {
+    if (!isDraggingSplit && !isDrawing) return;
+    const pos = getCanvasPos(e);
+    if (isDraggingSplit && viewMode === 'compare') updateSplit(pos.rx);
+    if (isDrawing && viewMode === 'brush') eraseAt(pos.x, pos.y, Number($('brushSize').value));
+  });
+  window.addEventListener('pointerup', () => {
+    isDraggingSplit = false;
+    isDrawing = false;
+  });
+
+  $('undoBrushBtn').addEventListener('click', () => {
+    if (undoStack.length > 0) {
+      outCtx.putImageData(undoStack.pop(), 0, 0);
+    }
+  });
+
+  // 실행 버튼
+  runBtn.addEventListener('click', async () => {
+    if (!origImageData) return;
+    runBtn.disabled = true;
+    try {
+      if (currentMode === 'local') {
+        await runLocalEngine();
+      } else if (currentMode === 'gpu5090') {
+        await run5090Server();
+      } else {
+        await runOpenAI();
+      }
+    } catch (err) {
+      statusText.textContent = '❌ 오류: ' + (err.message || err);
+    } finally {
+      runBtn.disabled = false;
+    }
+  });
+
+  // 로컬 엔진 (박스 블러 기반 조명 평탄화 + 색펜/연필 분리)
+  async function runLocalEngine() {
+    statusText.textContent = '⏳ 로컬 엔진 처리 중...';
+    await new Promise(r => setTimeout(r, 20));
+
+    const w = origImageData.width, h = origImageData.height;
+    const src = origImageData.data;
+    const pencilSens = Number($('opt-pencil').value); // 15~95
+    const illumStr = Number($('opt-illum').value) / 100; // 0~1
+    const removeColor = $('opt-color').checked;
+    const whiten = $('opt-whiten').checked;
+
+    // 1) 다운스케일 배경 밝기 추정 (그림자/조명 맵)
+    const sw = Math.max(32, Math.round(w / 16));
+    const sh = Math.max(32, Math.round(h / 16));
+    const tmp = document.createElement('canvas');
+    tmp.width = sw; tmp.height = sh;
+    const tctx = tmp.getContext('2d');
+    tctx.filter = 'blur(8px)';
+    tctx.drawImage(origCanvas, 0, 0, sw, sh);
+    const bgSmall = tctx.getImageData(0, 0, sw, sh).data;
+
+    // 배경을 원본 크기로 업샘플
+    const up = document.createElement('canvas');
+    up.width = w; up.height = h;
+    const uctx = up.getContext('2d');
+    uctx.drawImage(tmp, 0, 0, w, h);
+    const bg = uctx.getImageData(0, 0, w, h).data;
+
+    const out = outCtx.createImageData(w, h);
+    const dst = out.data;
+
+    // 연필 컷오프 임계값 계산 (감도가 높을수록 어두운 회색까지 연필로 판단해 지움)
+    // 평탄화 후 종이는 ~250, 진한 인쇄는 0~120, 연필은 보통 120~230
+    const inkCoreCut = 85 + Math.round((pencilSens - 15) * 0.9); // 85 ~ 157
+
+    for (let i = 0; i < src.length; i += 4) {
+      let r = src[i], g = src[i+1], b = src[i+2];
+
+      // 색펜/형광펜 판별 (채도 및 색상 편차)
+      const maxC = Math.max(r, g, b);
+      const minC = Math.min(r, g, b);
+      const sat = maxC > 0 ? (maxC - minC) / maxC : 0;
+      const isColorPen = removeColor && (sat > 0.24 && (maxC - minC) > 28);
+
+      // 조명 나눗셈 평탄화
+      if (illumStr > 0) {
+        const br = Math.max(40, bg[i]);
+        const bgg = Math.max(40, bg[i+1]);
+        const bb = Math.max(40, bg[i+2]);
+        const nr = Math.min(255, (r / br) * 248);
+        const ng = Math.min(255, (g / bgg) * 248);
+        const nb = Math.min(255, (b / bb) * 248);
+        r = r * (1 - illumStr) + nr * illumStr;
+        g = g * (1 - illumStr) + ng * illumStr;
+        b = b * (1 - illumStr) + nb * illumStr;
+      }
+
+      const lum = r * 0.299 + g * 0.587 + b * 0.114;
+
+      if (isColorPen) {
+        dst[i] = 252; dst[i+1] = 252; dst[i+2] = 252; dst[i+3] = 255;
+      } else if (lum > inkCoreCut) {
+        // 종이 또는 연필/흐린 낙서 영역
+        if (whiten) {
+          dst[i] = 253; dst[i+1] = 253; dst[i+2] = 253; dst[i+3] = 255;
+        } else {
+          dst[i] = Math.min(255, Math.round(r));
+          dst[i+1] = Math.min(255, Math.round(g));
+          dst[i+2] = Math.min(255, Math.round(b));
+          dst[i+3] = 255;
+        }
+      } else {
+        // 검정 인쇄 코어 보존 + 대비 선명화
+        const boost = whiten ? Math.max(0, Math.min(255, Math.round((lum / inkCoreCut) * 75))) : Math.round(lum);
+        dst[i] = boost; dst[i+1] = boost; dst[i+2] = boost; dst[i+3] = 255;
+      }
+    }
+
+    outCtx.putImageData(out, 0, 0);
+    statusText.textContent = '✅ 로컬 처리 완료! 슬라이더로 감도를 조절하거나 지우개 브러시로 마무리하세요.';
+  }
+
+  // 5090 로컬 서버 연동 (Gradio API 또는 FastAPI)
+  async function run5090Server() {
+    const base = $('gpu-url').value.trim().replace(/\/+$/, '');
+    if (!base) throw new Error('5090 서버 주소를 입력하세요.');
+    statusText.textContent = '⏳ 5090 서버에 요청 전송 중...';
+    const blob = await new Promise(r => origCanvas.toBlob(r, 'image/png'));
+    const form = new FormData();
+    form.append('file', blob, 'exam.png');
+    const res = await fetch(base + '/restore', { method: 'POST', body: form });
+    if (!res.ok) throw new Error(`서버 응답 오류 (${res.status}). 5090 API 서버(/restore)가 켜져 있는지 확인하세요.`);
+    const outBlob = await res.blob();
+    const img = await createImageBitmap(outBlob);
+    outCtx.drawImage(img, 0, 0, outCanvas.width, outCanvas.height);
+    statusText.textContent = '✅ 5090 LaMa 복원 완료!';
+  }
+
+  // OpenAI API 직접 호출
+  async function runOpenAI() {
+    const apiKey = $('openai-key').value.trim();
+    if (!apiKey) throw new Error('OpenAI API 키를 입력하세요.');
+    statusText.textContent = '⏳ OpenAI AI 정밀 복원 중 (15~30초 소요)...';
+
+    const blob = await new Promise(r => origCanvas.toBlob(r, 'image/png'));
+    const form = new FormData();
+    form.append('model', 'gpt-image-1');
+    form.append('image', blob, 'exam.png');
+    form.append('prompt', 'Remove 100% of all handwritten pencil marks, scribbled math calculations, checkmarks, circled numbers, underlines, and hand-drawn lines on geometry diagrams. Keep every single printed Korean text, number, choice circle, math equation, and diagram completely sharp and unchanged on clean white paper.');
+
+    const res = await fetch('https://api.openai.com/v1/images/edits', {
+      method: 'POST',
+      headers: { 'Authorization': 'Bearer ' + apiKey },
+      body: form
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error?.message || 'OpenAI API 오류');
+
+    const b64 = data.data?.[0]?.b64_json;
+    if (!b64) throw new Error('이미지 응답을 받지 못했습니다.');
+    const img = new Image();
+    img.onload = () => {
+      outCtx.drawImage(img, 0, 0, outCanvas.width, outCanvas.height);
+      statusText.textContent = '✅ AI 정밀 복원 완료!';
+    };
+    img.src = 'data:image/png;base64,' + b64;
+  }
+
+  // 저장 / 인쇄 / 초기화
+  downloadBtn.addEventListener('click', () => {
+    const a = document.createElement('a');
+    a.download = '시험지_손글씨제거_복원.png';
+    a.href = outCanvas.toDataURL('image/png');
+    a.click();
+  });
+
+  printBtn.addEventListener('click', () => {
+    const dataUrl = outCanvas.toDataURL('image/png');
+    const win = window.open('', '_blank');
+    win.document.write(`<img src="${dataUrl}" style="width:100%;max-width:100%;" onload="window.print()" />`);
+    win.document.close();
+  });
+
+  resetBtn.addEventListener('click', () => {
+    if (origImageData) {
+      outCtx.putImageData(origImageData, 0, 0);
+      statusText.textContent = '원본으로 되돌렸습니다.';
+    }
+  });
+})();
+</script>
+</body>
+</html>
