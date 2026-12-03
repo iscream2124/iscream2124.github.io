@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>캐릭터를 움직이게 하기</title>
+<style>
+  :root {
+    --ink: #243044;
+    --muted: #5c6b7a;
+    --line: #e4e0d8;
+    --bg: #f6f3ee;
+    --card: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    font-family: "Pretendard", "Noto Sans KR", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    display: flex;
+    flex-direction: column;
+  }
+  header {
+    padding: 14px 18px 8px;
+    flex: 0 0 auto;
+  }
+  h1 { margin: 0 0 6px; font-size: 24px; }
+  .intent {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 10px 14px;
+  }
+  .intent p { margin: 0 0 4px; line-height: 1.45; font-size: 15px; }
+  .intent p:last-child { margin: 0; }
+  .board-wrap {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 4px 12px 12px;
+    overflow: auto;
+  }
+  .board {
+    display: grid;
+    grid-template-columns: 64px repeat(20, minmax(0, 1fr));
+    grid-template-rows: auto repeat(8, minmax(0, 1fr));
+    gap: 4px;
+    height: 100%;
+    min-width: 1100px;
+  }
+  .corner, .colhead, .rowhead {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.15;
+  }
+  .colhead {
+    flex-direction: column;
+    font-size: 12px;
+    padding: 2px 1px 4px;
+    position: sticky;
+    top: 0;
+    background: var(--bg);
+    z-index: 2;
+  }
+  .colhead .no { color: var(--muted); font-size: 11px; font-weight: 600; }
+  .rowhead {
+    font-size: 13px;
+    position: sticky;
+    left: 0;
+    background: var(--bg);
+    z-index: 1;
+    writing-mode: horizontal-tb;
+  }
+  .cell {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    min-height: 0;
+    box-shadow: 0 1px 2px rgba(0,0,0,.04);
+  }
+  .cell img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    background: #fff;
+  }
+  .cell:focus-visible { outline: 3px solid #1f6feb; outline-offset: 1px; }
+  dialog {
+    border: 0;
+    border-radius: 16px;
+    padding: 0;
+    width: min(560px, 92vw);
+    background: #fff;
+    color: var(--ink);
+    box-shadow: 0 16px 50px rgba(0,0,0,.22);
+  }
+  dialog::backdrop { background: rgba(30, 36, 46, .45); }
+  .dlg { padding: 16px 16px 18px; }
+  .dlg img { width: 100%; aspect-ratio: 1; object-fit: contain; background: #fff; border-radius: 12px; display: block; }
+  .dlg h2 { margin: 12px 0 4px; font-size: 20px; }
+  .dlg p { margin: 0; color: #3e4c5c; line-height: 1.5; font-size: 15px; }
+  .dlg .close {
+    margin-top: 12px;
+    border: 0;
+    background: var(--ink);
+    color: #fff;
+    border-radius: 10px;
+    padding: 8px 12px;
+    font: inherit;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>캐릭터를 움직이게 하기</h1>
+  <div class="intent">
+    <p>지금 하고 싶은 일은 캐릭터를 움직이게 하는 것입니다.</p>
+    <p>3D가 가장 좋지만, Unlimited-SVG가 나와서 그걸로 테스트하고 있습니다.</p>
+    <p>아래는 LCMS 캐릭터 8명을 Unlimited-SVG로 쪼갠 뒤, 눈·눈썹·입 부분을 움직여 만든 표정 GIF입니다. 가로는 표정 20가지, 세로는 캐릭터 8명입니다. 하나를 누르면 크게 볼 수 있습니다.</p>
+  </div>
+</header>
+<div class="board-wrap">
+  <div class="board" id="board"></div>
+</div>
+<dialog id="dlg">
+  <div class="dlg">
+    <img id="dlgImg" alt="">
+    <h2 id="dlgTitle"></h2>
+    <p id="dlgDesc"></p>
+    <button class="close" type="button" id="dlgClose">닫기</button>
+  </div>
+</dialog>
+<script>
+const exprs = [
+  ["01","기본","편안하게 있는 기본 얼굴입니다. 이 GIF는 움직임이 없습니다."],
+  ["02","깜빡임","두 눈을 감았다가 다시 뜹니다."],
+  ["03","말하기","입을 열었다 닫으며 말하는 동작입니다."],
+  ["04","미소","살짝 웃는 미소입니다."],
+  ["05","크게 웃음","입을 크게 벌린 웃음입니다."],
+  ["06","슬픔","슬픈 표정입니다."],
+  ["07","울음","눈물이 흐르는 우는 표정입니다."],
+  ["08","화남","화난 표정입니다."],
+  ["09","놀람","놀란 표정입니다."],
+  ["10","생각","생각하는 표정입니다."],
+  ["11","졸림","졸린 표정입니다."],
+  ["12","하품","하품하는 동작입니다."],
+  ["13","윙크","한쪽 눈만 감은 윙크입니다."],
+  ["14","부끄러움","부끄러운 표정입니다."],
+  ["15","신남","신난 표정입니다."],
+  ["16","헷갈림","헷갈린 표정입니다."],
+  ["17","사랑","사랑하는 표정입니다."],
+  ["18","무서움","겁먹은 표정입니다."],
+  ["19","뿌듯함","뿌듯한 표정입니다."],
+  ["20","실망","실망한 표정입니다."]
+];
+const chars = [
+  ["hans","Hans"],
+  ["milo","Milo"],
+  ["cat","Cat"],
+  ["kira","Kira"],
+  ["didi","Didi"],
+  ["judy","Judy"],
+  ["pip","Pip"],
+  ["fix","Fix"]
+];
+const files = {
+  hans: ["hans_01_default.gif","hans_02_blink.gif","hans_03_talk.gif","hans_04_smile.gif","hans_05_laugh.gif","hans_06_sad.gif","hans_07_cry.gif","hans_08_angry.gif","hans_09_surprise.gif","hans_10_think.gif","hans_11_sleepy.gif","hans_12_yawn.gif","hans_13_wink.gif","hans_14_shy.gif","hans_15_excited.gif","hans_16_confused.gif","hans_17_love.gif","hans_18_scared.gif","hans_19_proud.gif","hans_20_disappointed.gif"],
+  milo: ["milo_01_default.gif","milo_02_blink.gif","milo_03_talk.gif","milo_04_smile.gif","milo_05_laugh.gif","milo_06_sad.gif","milo_07_cry.gif","milo_08_angry.gif","milo_09_surprise.gif","milo_10_think.gif","milo_11_sleepy.gif","milo_12_yawn.gif","milo_13_wink.gif","milo_14_shy.gif","milo_15_excited.gif","milo_16_confused.gif","milo_17_love.gif","milo_18_scared.gif","milo_19_proud.gif","milo_20_disappointed.gif"],
+  cat: ["cat_01_default.gif","cat_02_blink.gif","cat_03_talk.gif","cat_04_smile.gif","cat_05_laugh.gif","cat_06_sad.gif","cat_07_cry.gif","cat_08_angry.gif","cat_09_surprise.gif","cat_10_think.gif","cat_11_sleepy.gif","cat_12_yawn.gif","cat_13_wink.gif","cat_14_shy.gif","cat_15_excited.gif","cat_16_confused.gif","cat_17_love.gif","cat_18_scared.gif","cat_19_proud.gif","cat_20_disappointed.gif"],
+  kira: ["kira_01_default.gif","kira_02_blink.gif","kira_03_talk.gif","kira_04_smile.gif","kira_05_laugh.gif","kira_06_sad.gif","kira_07_cry.gif","kira_08_angry.gif","kira_09_surprise.gif","kira_10_think.gif","kira_11_sleepy.gif","kira_12_yawn.gif","kira_13_wink.gif","kira_14_shy.gif","kira_15_excited.gif","kira_16_confused.gif","kira_17_love.gif","kira_18_scared.gif","kira_19_proud.gif","kira_20_disappointed.gif"],
+  didi: ["didi_01_default.gif","didi_02_blink.gif","didi_03_talk.gif","didi_04_smile.gif","didi_05_laugh.gif","didi_06_sad.gif","didi_07_cry.gif","didi_08_angry.gif","didi_09_surprise.gif","didi_10_think.gif","didi_11_sleepy.gif","didi_12_yawn.gif","didi_13_wink.gif","didi_14_shy.gif","didi_15_excited.gif","didi_16_confused.gif","didi_17_love.gif","didi_18_scared.gif","didi_19_proud.gif","didi_20_disappointed.gif"],
+  judy: ["judy_01_default.gif","judy_02_blink.gif","judy_03_talk.gif","judy_04_smile.gif","judy_05_laugh.gif","judy_06_sad.gif","judy_07_cry.gif","judy_08_angry.gif","judy_09_surprise.gif","judy_10_think.gif","judy_11_sleepy.gif","judy_12_yawn.gif","judy_13_wink.gif","judy_14_shy.gif","judy_15_excited.gif","judy_16_confused.gif","judy_17_love.gif","judy_18_scared.gif","judy_19_proud.gif","judy_20_disappointed.gif"],
+  pip: ["pip_01_default.gif","pip_02_blink.gif","pip_03_talk.gif","pip_04_smile.gif","pip_05_laugh.gif","pip_06_sad.gif","pip_07_cry.gif","pip_08_angry.gif","pip_09_surprise.gif","pip_10_think.gif","pip_11_sleepy.gif","pip_12_yawn.gif","pip_13_wink.gif","pip_14_shy.gif","pip_15_excited.gif","pip_16_confused.gif","pip_17_love.gif","pip_18_scared.gif","pip_19_proud.gif","pip_20_disappointed.gif"],
+  fix: ["fix_01_default.gif","fix_02_blink.gif","fix_03_talk.gif","fix_04_smile.gif","fix_05_laugh.gif","fix_06_sad.gif","fix_07_cry.gif","fix_08_angry.gif","fix_09_surprise.gif","fix_10_think.gif","fix_11_sleepy.gif","fix_12_yawn.gif","fix_13_wink.gif","fix_14_shy.gif","fix_15_excited.gif","fix_16_confused.gif","fix_17_love.gif","fix_18_scared.gif","fix_19_proud.gif","fix_20_disappointed.gif"]
+};
+
+const board = document.getElementById("board");
+const corner = document.createElement("div");
+corner.className = "corner";
+board.appendChild(corner);
+exprs.forEach(([no, name]) => {
+  const h = document.createElement("div");
+  h.className = "colhead";
+  h.innerHTML = `<span class="no">${no}</span><span>${name}</span>`;
+  board.appendChild(h);
+});
+const dlg = document.getElementById("dlg");
+chars.forEach(([id, label]) => {
+  const rh = document.createElement("div");
+  rh.className = "rowhead";
+  rh.textContent = label;
+  board.appendChild(rh);
+  exprs.forEach(([no, name, desc], i) => {
+    const btn = document.createElement("button");
+    btn.className = "cell";
+    btn.type = "button";
+    const src = "gifs/" + files[id][i];
+    btn.innerHTML = `<img src="${src}" alt="${label} ${no} ${name}">`;
+    btn.addEventListener("click", () => {
+      document.getElementById("dlgImg").src = src;
+      document.getElementById("dlgImg").alt = `${label} ${name}`;
+      document.getElementById("dlgTitle").textContent = `${label} · ${no} ${name}`;
+      document.getElementById("dlgDesc").textContent = desc;
+      dlg.showModal();
+    });
+    board.appendChild(btn);
+  });
+});
+document.getElementById("dlgClose").addEventListener("click", () => dlg.close());
+dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+</script>
+</body>
+</html>
