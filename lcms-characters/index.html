@@ -11,113 +11,175 @@
     --line: #e4e0d8;
     --bg: #f6f3ee;
     --card: #ffffff;
+    --pick: #243044;
   }
   * { box-sizing: border-box; }
-  html, body { height: 100%; }
   body {
     margin: 0;
     font-family: "Pretendard", "Noto Sans KR", sans-serif;
     background: var(--bg);
     color: var(--ink);
-    display: flex;
-    flex-direction: column;
   }
   header {
-    padding: 14px 18px 8px;
-    flex: 0 0 auto;
+    padding: 22px 24px 6px;
+    max-width: 1280px;
+    margin: 0 auto;
   }
-  h1 { margin: 0 0 6px; font-size: 24px; }
+  h1 { margin: 0 0 10px; font-size: 28px; }
   .intent {
     background: #fff;
     border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 10px 14px;
+    border-radius: 16px;
+    padding: 14px 18px;
   }
-  .intent p { margin: 0 0 4px; line-height: 1.45; font-size: 15px; }
+  .intent p { margin: 0 0 6px; line-height: 1.5; font-size: 16px; }
   .intent p:last-child { margin: 0; }
-  .board-wrap {
-    flex: 1 1 auto;
-    min-height: 0;
-    padding: 4px 12px 12px;
-    overflow: auto;
-  }
-  .board {
-    display: grid;
-    grid-template-columns: 64px repeat(20, minmax(0, 1fr));
-    grid-template-rows: auto repeat(8, minmax(0, 1fr));
-    gap: 4px;
-    height: 100%;
-    min-width: 1100px;
-  }
-  .corner, .colhead, .rowhead {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    font-weight: 700;
-    color: var(--ink);
-    line-height: 1.15;
-  }
-  .colhead {
-    flex-direction: column;
-    font-size: 12px;
-    padding: 2px 1px 4px;
+  .nav {
     position: sticky;
     top: 0;
-    background: var(--bg);
-    z-index: 2;
+    z-index: 5;
+    background: rgba(246, 243, 238, .94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+    padding: 10px 16px;
   }
-  .colhead .no { color: var(--muted); font-size: 11px; font-weight: 600; }
-  .rowhead {
-    font-size: 13px;
-    position: sticky;
-    left: 0;
-    background: var(--bg);
-    z-index: 1;
-    writing-mode: horizontal-tb;
+  .nav-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
   }
-  .cell {
-    border: 0;
-    padding: 0;
-    margin: 0;
+  .step {
+    flex: 0 0 auto;
+    border: 1px solid var(--line);
     background: #fff;
-    border-radius: 8px;
-    overflow: hidden;
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 8px 14px;
+    font: inherit;
+    font-weight: 700;
     cursor: pointer;
-    min-height: 0;
-    box-shadow: 0 1px 2px rgba(0,0,0,.04);
   }
-  .cell img {
+  .step:hover { border-color: #c9c2b6; }
+  .chips {
+    flex: 1 1 auto;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 2px;
+  }
+  .chip {
+    flex: 0 0 auto;
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 8px 14px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .chip[aria-pressed="true"] {
+    background: var(--pick);
+    border-color: var(--pick);
+    color: #fff;
+  }
+  main {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 16px 24px 48px;
+  }
+  .who {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 4px 0 14px;
+  }
+  .who h2 { margin: 0; font-size: 26px; }
+  .who .count { color: var(--muted); font-weight: 700; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .card {
+    background: #fff;
+    border: 0;
+    border-radius: 18px;
+    overflow: hidden;
+    padding: 0;
+    text-align: left;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgba(0,0,0,.05);
+  }
+  .card img {
     width: 100%;
-    height: 100%;
+    aspect-ratio: 1;
     object-fit: contain;
     display: block;
     background: #fff;
   }
-  .cell:focus-visible { outline: 3px solid #1f6feb; outline-offset: 1px; }
+  .meta { padding: 12px 14px 16px; }
+  .name { font-weight: 800; font-size: 20px; }
+  .desc {
+    margin-top: 6px;
+    color: #3e4c5c;
+    font-size: 15px;
+    line-height: 1.45;
+    word-break: keep-all;
+  }
+  .card:focus-visible { outline: 3px solid #1f6feb; outline-offset: 2px; }
   dialog {
     border: 0;
-    border-radius: 16px;
+    border-radius: 20px;
     padding: 0;
-    width: min(560px, 92vw);
+    width: min(760px, 94vw);
     background: #fff;
     color: var(--ink);
     box-shadow: 0 16px 50px rgba(0,0,0,.22);
   }
-  dialog::backdrop { background: rgba(30, 36, 46, .45); }
+  dialog::backdrop { background: rgba(30, 36, 46, .5); }
   .dlg { padding: 16px 16px 18px; }
-  .dlg img { width: 100%; aspect-ratio: 1; object-fit: contain; background: #fff; border-radius: 12px; display: block; }
-  .dlg h2 { margin: 12px 0 4px; font-size: 20px; }
-  .dlg p { margin: 0; color: #3e4c5c; line-height: 1.5; font-size: 15px; }
-  .dlg .close {
-    margin-top: 12px;
+  .dlg img {
+    width: 100%;
+    max-height: 72vh;
+    aspect-ratio: 1;
+    object-fit: contain;
+    background: #fff;
+    border-radius: 14px;
+    display: block;
+  }
+  .dlg h2 { margin: 14px 0 4px; font-size: 24px; }
+  .dlg p { margin: 0; color: #3e4c5c; line-height: 1.5; font-size: 16px; }
+  .dlg-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .dlg-actions button {
     border: 0;
     background: var(--ink);
     color: #fff;
     border-radius: 10px;
-    padding: 8px 12px;
+    padding: 10px 14px;
     font: inherit;
+    font-weight: 700;
     cursor: pointer;
+  }
+  .dlg-actions .ghost {
+    background: #efeae2;
+    color: var(--ink);
+  }
+  @media (max-width: 980px) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 560px) {
+    .grid { grid-template-columns: 1fr; }
+    h1 { font-size: 24px; }
   }
 </style>
 </head>
@@ -127,18 +189,33 @@
   <div class="intent">
     <p>지금 하고 싶은 일은 캐릭터를 움직이게 하는 것입니다.</p>
     <p>3D가 가장 좋지만, Unlimited-SVG가 나와서 그걸로 테스트하고 있습니다.</p>
-    <p>아래는 LCMS 캐릭터 8명을 Unlimited-SVG로 쪼갠 뒤, 눈·눈썹·입 부분을 움직여 만든 표정 GIF입니다. 가로는 표정 20가지, 세로는 캐릭터 8명입니다. 하나를 누르면 크게 볼 수 있습니다.</p>
+    <p>아래는 LCMS 캐릭터 8명을 Unlimited-SVG로 쪼갠 뒤, 눈·눈썹·입 부분을 움직여 만든 표정 GIF입니다. 캐릭터를 하나씩 고르면 그 캐릭터의 표정 20가지가 크게 보입니다. 하나를 누르면 더 크게 볼 수 있습니다.</p>
   </div>
 </header>
-<div class="board-wrap">
-  <div class="board" id="board"></div>
-</div>
+<nav class="nav" aria-label="캐릭터 선택">
+  <div class="nav-inner">
+    <button class="step" type="button" id="prevChar">이전</button>
+    <div class="chips" id="chips"></div>
+    <button class="step" type="button" id="nextChar">다음</button>
+  </div>
+</nav>
+<main>
+  <div class="who">
+    <h2 id="whoName">Hans</h2>
+    <div class="count" id="whoCount">1 / 8</div>
+  </div>
+  <div class="grid" id="grid"></div>
+</main>
 <dialog id="dlg">
   <div class="dlg">
     <img id="dlgImg" alt="">
     <h2 id="dlgTitle"></h2>
     <p id="dlgDesc"></p>
-    <button class="close" type="button" id="dlgClose">닫기</button>
+    <div class="dlg-actions">
+      <button class="ghost" type="button" id="dlgPrev">이전 표정</button>
+      <button class="ghost" type="button" id="dlgNext">다음 표정</button>
+      <button type="button" id="dlgClose">닫기</button>
+    </div>
   </div>
 </dialog>
 <script>
@@ -185,40 +262,76 @@ const files = {
   fix: ["fix_01_default.gif","fix_02_blink.gif","fix_03_talk.gif","fix_04_smile.gif","fix_05_laugh.gif","fix_06_sad.gif","fix_07_cry.gif","fix_08_angry.gif","fix_09_surprise.gif","fix_10_think.gif","fix_11_sleepy.gif","fix_12_yawn.gif","fix_13_wink.gif","fix_14_shy.gif","fix_15_excited.gif","fix_16_confused.gif","fix_17_love.gif","fix_18_scared.gif","fix_19_proud.gif","fix_20_disappointed.gif"]
 };
 
-const board = document.getElementById("board");
-const corner = document.createElement("div");
-corner.className = "corner";
-board.appendChild(corner);
-exprs.forEach(([no, name]) => {
-  const h = document.createElement("div");
-  h.className = "colhead";
-  h.innerHTML = `<span class="no">${no}</span><span>${name}</span>`;
-  board.appendChild(h);
-});
+let charIndex = 0;
+let exprIndex = 0;
+const chips = document.getElementById("chips");
+const grid = document.getElementById("grid");
 const dlg = document.getElementById("dlg");
-chars.forEach(([id, label]) => {
-  const rh = document.createElement("div");
-  rh.className = "rowhead";
-  rh.textContent = label;
-  board.appendChild(rh);
-  exprs.forEach(([no, name, desc], i) => {
-    const btn = document.createElement("button");
-    btn.className = "cell";
-    btn.type = "button";
-    const src = "gifs/" + files[id][i];
-    btn.innerHTML = `<img src="${src}" alt="${label} ${no} ${name}">`;
-    btn.addEventListener("click", () => {
-      document.getElementById("dlgImg").src = src;
-      document.getElementById("dlgImg").alt = `${label} ${name}`;
-      document.getElementById("dlgTitle").textContent = `${label} · ${no} ${name}`;
-      document.getElementById("dlgDesc").textContent = desc;
-      dlg.showModal();
-    });
-    board.appendChild(btn);
-  });
+
+chars.forEach(([id, label], i) => {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "chip";
+  b.textContent = label;
+  b.dataset.index = String(i);
+  b.addEventListener("click", () => showChar(i));
+  chips.appendChild(b);
 });
+
+function srcOf(ci, ei) {
+  return "gifs/" + files[chars[ci][0]][ei];
+}
+
+function showChar(i) {
+  charIndex = (i + chars.length) % chars.length;
+  const [id, label] = chars[charIndex];
+  document.getElementById("whoName").textContent = label;
+  document.getElementById("whoCount").textContent = `${charIndex + 1} / ${chars.length}`;
+  [...chips.children].forEach((chip, idx) => {
+    chip.setAttribute("aria-pressed", idx === charIndex ? "true" : "false");
+  });
+  grid.innerHTML = "";
+  exprs.forEach(([no, name, desc], ei) => {
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "card";
+    const src = srcOf(charIndex, ei);
+    card.innerHTML = `<img src="${src}" alt="${label} ${no} ${name}"><div class="meta"><div class="name">${no} ${name}</div><div class="desc">${desc}</div></div>`;
+    card.addEventListener("click", () => openExpr(ei));
+    grid.appendChild(card);
+  });
+  history.replaceState(null, "", "#" + id);
+}
+
+function openExpr(ei) {
+  exprIndex = (ei + exprs.length) % exprs.length;
+  const [, label] = chars[charIndex];
+  const [no, name, desc] = exprs[exprIndex];
+  const img = document.getElementById("dlgImg");
+  img.src = srcOf(charIndex, exprIndex);
+  img.alt = `${label} ${no} ${name}`;
+  document.getElementById("dlgTitle").textContent = `${label} · ${no} ${name}`;
+  document.getElementById("dlgDesc").textContent = desc;
+  if (!dlg.open) dlg.showModal();
+}
+
+document.getElementById("prevChar").addEventListener("click", () => showChar(charIndex - 1));
+document.getElementById("nextChar").addEventListener("click", () => showChar(charIndex + 1));
+document.getElementById("dlgPrev").addEventListener("click", () => openExpr(exprIndex - 1));
+document.getElementById("dlgNext").addEventListener("click", () => openExpr(exprIndex + 1));
 document.getElementById("dlgClose").addEventListener("click", () => dlg.close());
 dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+  const dir = e.key === "ArrowRight" ? 1 : -1;
+  if (dlg.open) openExpr(exprIndex + dir);
+  else showChar(charIndex + dir);
+});
+
+const hash = location.hash.replace("#", "").toLowerCase();
+const start = chars.findIndex(([id]) => id === hash);
+showChar(start >= 0 ? start : 0);
 </script>
 </body>
 </html>
