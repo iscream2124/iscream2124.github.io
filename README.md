@@ -1,58 +1,32 @@
-# J 홈페이지
+# iscream2124.github.io
 
-J의 개인 홈페이지입니다. 모던하고 반응형 디자인으로 제작되었습니다.
+개인 GitHub Pages 사이트입니다. 홈페이지와 몇 가지 웹 실험, 그리고 교실용 타이머 웹앱을 함께 올려 두었습니다.
 
-## 🚀 기능
+## 공개 페이지
 
-- **반응형 디자인**: 모바일, 태블릿, 데스크톱 모든 기기에서 최적화
-- **부드러운 애니메이션**: 스크롤 애니메이션과 호버 효과
-- **인터랙티브 네비게이션**: 모바일 햄버거 메뉴
-- **연락처 폼**: 이메일 유효성 검사 포함
-- **스크롤 진행률 표시**: 페이지 스크롤 진행 상황 표시
-- **타이핑 효과**: 메인 타이틀 타이핑 애니메이션
+| 페이지 | 주소 | 설명 |
+| --- | --- | --- |
+| Classroom Timer (English) | <https://iscream2124.github.io/classroom-timer/> | 교실용 무료 타이머. 분·초 입력, 빠른 시간 칩, 전체화면, Light/Dark/Projector 모드, 종소리. 가입 없이 바로 사용 |
+| 타이머 (한국어) | <https://iscream2124.github.io/classroom-timer/ko/> | 같은 타이머의 한국어 허브 |
+| 홈페이지 | <https://iscream2124.github.io/> | 개인 홈페이지 |
+| Exam Restore Studio | <https://iscream2124.github.io/exam-restore-studio/> | 시험지 복원 도구 실험 |
+| LCMS Characters | <https://iscream2124.github.io/lcms-characters/> | 캐릭터 페이지 실험 |
 
-## 📁 파일 구조
+## Classroom Timer
 
-```
-├── index.html          # 메인 HTML 파일
-├── styles.css          # CSS 스타일시트
-├── script.js           # JavaScript 기능
-└── README.md           # 프로젝트 설명서
-```
+선생님이 수업 중에 바로 띄워 쓰는 타이머입니다.
 
-## 🎨 디자인 특징
+- 분·초를 직접 입력하거나 30초·1분·5분 같은 빠른 시간 칩으로 시작
+- 남은 시간을 줄어드는 원반(disc) 또는 큰 숫자로 표시 — 둘 중 하나를 버튼으로 전환
+- `F` 키 또는 Fullscreen 버튼으로 전체 화면 (프로젝터·전자칠판용)
+- Light / Dark / Projector 테마, 종소리 알림
+- 설치·회원가입 없음, 무료. 광고는 타이머 옆과 아래에만 나오고 화면을 가리지 않음
+- 영어 상황별 타이머 30개(정리, 브레인 브레이크, 조용히 읽기, 시험, 모둠 활동 등)와 한국어 페이지
 
-- **색상 팔레트**: 보라색 그라데이션과 골드 액센트
-- **폰트**: Noto Sans KR (한글 최적화)
-- **아이콘**: Font Awesome 6.0
-- **레이아웃**: CSS Grid와 Flexbox 활용
+## sitemap
 
-## 📱 반응형 브레이크포인트
+<https://iscream2124.github.io/classroom-timer/sitemap.xml>
 
-- **데스크톱**: 1200px 이상
-- **태블릿**: 768px - 1199px
-- **모바일**: 767px 이하
+## 라이선스
 
-## 🛠️ 사용된 기술
-
-- HTML5
-- CSS3 (Grid, Flexbox, 애니메이션)
-- Vanilla JavaScript
-- Font Awesome
-- Google Fonts
-
-## 🚀 실행 방법
-
-1. 모든 파일을 같은 폴더에 저장
-2. `index.html` 파일을 웹 브라우저에서 열기
-3. 또는 로컬 서버를 실행하여 접속
-
-## 📞 연락처
-
-- 이메일: hello@example.com
-- 전화: 010-1234-5678
-- 위치: 서울, 대한민국
-
-## 📄 라이선스
-
-© 2024 J. All rights reserved.
+각 페이지의 코드와 글은 개인 프로젝트입니다. Classroom Timer는 수업에서 자유롭게 사용할 수 있습니다.
