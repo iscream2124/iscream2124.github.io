@@ -195,7 +195,10 @@
   }
 
   function warnMs() {
-    return Math.max(10000, Math.min(300000, totalMs * 0.25));
+    // Last quarter of the timer, at least 10s and at most 5min — but never more
+    // than half of a very short timer (a 10s countdown still has a running phase).
+    var quarter = Math.min(300000, Math.max(10000, totalMs * 0.25));
+    return Math.min(quarter, totalMs * 0.5);
   }
 
   function render() {
@@ -204,7 +207,7 @@
 
     if (digits) {
       digits.textContent = format(now);
-      digits.classList.toggle('is-final', !done && now <= 10000 && now > 0);
+      digits.classList.toggle('is-final', !done && now <= Math.min(10000, totalMs * 0.5) && now > 0);
       digits.classList.toggle('is-done', done);
     }
 
