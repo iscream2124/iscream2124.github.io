@@ -2,11 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>(function(){try{var t=localStorage.getItem('ct-theme');if(t==='dark'||t==='projector'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Privacy Policy · Classroom Timer</title>
 <meta name="description" content="How Classroom Timer handles data: no accounts, no first-party cookies, what Google AdSense uses and how to opt out of personalised ads.">
-<meta name="robots" content="index,follow,max-image-preview:large">
-<meta name="theme-color" content="#0b241d">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f8fafc">
 <link rel="canonical" href="https://iscream2124.github.io/classroom-timer/privacy/">
 <link rel="alternate" hreflang="en" href="https://iscream2124.github.io/classroom-timer/privacy/">
 <link rel="alternate" hreflang="ko" href="https://iscream2124.github.io/classroom-timer/ko/privacy/">
@@ -17,7 +19,10 @@
 <meta property="og:description" content="How Classroom Timer handles data: no accounts, no first-party cookies, what Google AdSense uses and how to opt out of personalised ads.">
 <meta property="og:url" content="https://iscream2124.github.io/classroom-timer/privacy/">
 <meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Privacy Policy · Classroom Timer">
+<meta name="twitter:description" content="How Classroom Timer handles data: no accounts, no first-party cookies, what Google AdSense uses and how to opt out of personalised ads.">
 <link rel="icon" href="/classroom-timer/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/classroom-timer/assets/style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does Classroom Timer use cookies?","acceptedAnswer":{"@type":"Answer","text":"Our own pages set no cookies. Google AdSense, which serves the ads, uses cookies to select and measure them."}},{"@type":"Question","name":"How do I turn off personalised ads?","acceptedAnswer":{"@type":"Answer","text":"Open Google Ads Settings at adssettings.google.com and turn off personalised advertising, or use the opt-out lists at aboutads.info and youronlinechoices.eu."}},{"@type":"Question","name":"Do the timers still work if I block ads or cookies?","acceptedAnswer":{"@type":"Answer","text":"Yes. The countdown, the disc, the bell and full screen are plain JavaScript on your device and do not depend on ads or cookies."}}]}</script>
@@ -32,6 +37,11 @@
       <span>Classroom Timer</span>
     </a>
     <nav class="header-nav" aria-label="Primary">
+      <div class="theme-switch" role="group" aria-label="Colour theme">
+      <button type="button" data-theme-set="light" aria-pressed="false" title="Light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></svg><span class="theme-label">Light</span></button>
+      <button type="button" data-theme-set="dark" aria-pressed="false" title="Dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg><span class="theme-label">Dark</span></button>
+      <button type="button" data-theme-set="projector" aria-pressed="false" title="Projector"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span class="theme-label">Projector</span></button>
+    </div>
       <a href="/classroom-timer/">All timers</a>
       <a href="/classroom-timer/ko/privacy/" hreflang="ko" lang="ko">한국어</a>
     </nav>
@@ -108,5 +118,6 @@
     <p class="footer-copy">© 2026 Classroom Timer</p>
   </div>
 </footer>
+<script src="/classroom-timer/assets/site.js" defer></script>
 </body>
 </html>

@@ -2,11 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>(function(){try{var t=localStorage.getItem('ct-theme');if(t==='dark'||t==='projector'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Think Pair Share Timer · embedded timer</title>
 <meta name="description" content="A free think pair share timer: four minutes to think, pair and share, with big classroom digits, a visual disc and a bell at zero.">
 <meta name="robots" content="noindex,follow">
-<meta name="theme-color" content="#0b241d">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f8fafc">
 <link rel="canonical" href="https://iscream2124.github.io/classroom-timer/think-pair-share-timer/">
 <link rel="alternate" hreflang="en" href="https://iscream2124.github.io/classroom-timer/think-pair-share-timer/">
 <link rel="alternate" hreflang="x-default" href="https://iscream2124.github.io/classroom-timer/think-pair-share-timer/">
@@ -16,7 +18,10 @@
 <meta property="og:description" content="A free think pair share timer: four minutes to think, pair and share, with big classroom digits, a visual disc and a bell at zero.">
 <meta property="og:url" content="https://iscream2124.github.io/classroom-timer/think-pair-share-timer/">
 <meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Think Pair Share Timer · embedded timer">
+<meta name="twitter:description" content="A free think pair share timer: four minutes to think, pair and share, with big classroom digits, a visual disc and a bell at zero.">
 <link rel="icon" href="/classroom-timer/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/classroom-timer/assets/style.css">
 
@@ -36,12 +41,24 @@
   <div class="timer-stage">
     <div class="disc-wrap" aria-hidden="true">
       <svg class="disc" viewBox="0 0 200 200" role="img" aria-label="Think Pair Share Timer visual timer">
-        <circle class="disc-track" cx="100" cy="100" r="86"></circle>
-        <path class="disc-sector" d=""></path>
-        <circle class="disc-knob" cx="100" cy="86" r="5"></circle>
+        <circle class="disc-track" cx="100" cy="100" r="82"></circle>
+        <circle class="disc-ring" cx="100" cy="100" r="82" stroke-dasharray="515.22" stroke-dashoffset="0" transform="rotate(-90 100 100)"></circle>
+        <circle class="disc-knob" cx="100" cy="18" r="7"></circle>
       </svg>
     </div>
     <div class="digits" data-digits>04:00</div>
+  </div>
+  <div class="length-bar">
+    <span class="length-label">Quick start</span>
+    <div class="chips"><button class="chip-btn" type="button" data-preset="1" aria-pressed="false">1m</button><button class="chip-btn" type="button" data-preset="3" aria-pressed="false">3m</button><button class="chip-btn" type="button" data-preset="5" aria-pressed="false">5m</button><button class="chip-btn" type="button" data-preset="10" aria-pressed="false">10m</button><button class="chip-btn" type="button" data-preset="15" aria-pressed="false">15m</button><button class="chip-btn" type="button" data-preset="20" aria-pressed="false">20m</button></div>
+    <form class="custom-length" data-custom-form>
+      <input type="number" inputmode="numeric" min="0" max="600" step="1" value="4" data-custom-min aria-label="Minutes">
+      <span class="unit">m</span>
+      <span class="sep">:</span>
+      <input type="number" inputmode="numeric" min="0" max="59" step="5" value="00" data-custom-sec aria-label="Seconds">
+      <span class="unit">s</span>
+      <button class="btn btn-sm" type="submit">Set</button>
+    </form>
   </div>
   <div class="controls">
     <button class="btn btn-primary" type="button" data-action="start">Start</button>

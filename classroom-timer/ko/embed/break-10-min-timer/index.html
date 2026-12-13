@@ -2,21 +2,26 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<script>(function(){try{var t=localStorage.getItem('ct-theme');if(t==='dark'||t==='projector'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>쉬는시간 10분 타이머 · 퍼가기용 타이머</title>
-<meta name="description" content="쉬는 시간 10분을 정확히 알려 주는 교실 타이머. 종소리와 큰 숫자로 아이들이 스스로 교실로 돌아오게 하세요.">
+<meta name="description" content="쉬는 시간 10분을 정확히 알려 주는 무료 교실 타이머. 종소리와 큰 숫자로 아이들이 스스로 교실로 돌아오게 하세요.">
 <meta name="robots" content="noindex,follow">
-<meta name="theme-color" content="#0b241d">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f8fafc">
 <link rel="canonical" href="https://iscream2124.github.io/classroom-timer/ko/break-10-min-timer/">
 <link rel="alternate" hreflang="ko" href="https://iscream2124.github.io/classroom-timer/ko/break-10-min-timer/">
 <link rel="alternate" hreflang="x-default" href="https://iscream2124.github.io/classroom-timer/ko/break-10-min-timer/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Classroom Timer">
 <meta property="og:title" content="쉬는시간 10분 타이머 · 퍼가기용 타이머">
-<meta property="og:description" content="쉬는 시간 10분을 정확히 알려 주는 교실 타이머. 종소리와 큰 숫자로 아이들이 스스로 교실로 돌아오게 하세요.">
+<meta property="og:description" content="쉬는 시간 10분을 정확히 알려 주는 무료 교실 타이머. 종소리와 큰 숫자로 아이들이 스스로 교실로 돌아오게 하세요.">
 <meta property="og:url" content="https://iscream2124.github.io/classroom-timer/ko/break-10-min-timer/">
 <meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="쉬는시간 10분 타이머 · 퍼가기용 타이머">
+<meta name="twitter:description" content="쉬는 시간 10분을 정확히 알려 주는 무료 교실 타이머. 종소리와 큰 숫자로 아이들이 스스로 교실로 돌아오게 하세요.">
 <link rel="icon" href="/classroom-timer/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/classroom-timer/assets/style.css">
 
@@ -36,12 +41,24 @@
   <div class="timer-stage">
     <div class="disc-wrap" aria-hidden="true">
       <svg class="disc" viewBox="0 0 200 200" role="img" aria-label="쉬는시간 10분 타이머 visual timer">
-        <circle class="disc-track" cx="100" cy="100" r="86"></circle>
-        <path class="disc-sector" d=""></path>
-        <circle class="disc-knob" cx="100" cy="86" r="5"></circle>
+        <circle class="disc-track" cx="100" cy="100" r="82"></circle>
+        <circle class="disc-ring" cx="100" cy="100" r="82" stroke-dasharray="515.22" stroke-dashoffset="0" transform="rotate(-90 100 100)"></circle>
+        <circle class="disc-knob" cx="100" cy="18" r="7"></circle>
       </svg>
     </div>
     <div class="digits" data-digits>10:00</div>
+  </div>
+  <div class="length-bar">
+    <span class="length-label">빠른 시간</span>
+    <div class="chips"><button class="chip-btn" type="button" data-preset="1" aria-pressed="false">1분</button><button class="chip-btn" type="button" data-preset="3" aria-pressed="false">3분</button><button class="chip-btn" type="button" data-preset="5" aria-pressed="false">5분</button><button class="chip-btn" type="button" data-preset="10" aria-pressed="true">10분</button><button class="chip-btn" type="button" data-preset="15" aria-pressed="false">15분</button><button class="chip-btn" type="button" data-preset="20" aria-pressed="false">20분</button></div>
+    <form class="custom-length" data-custom-form>
+      <input type="number" inputmode="numeric" min="0" max="600" step="1" value="10" data-custom-min aria-label="분">
+      <span class="unit">분</span>
+      <span class="sep">:</span>
+      <input type="number" inputmode="numeric" min="0" max="59" step="5" value="00" data-custom-sec aria-label="초">
+      <span class="unit">초</span>
+      <button class="btn btn-sm" type="submit">설정</button>
+    </form>
   </div>
   <div class="controls">
     <button class="btn btn-primary" type="button" data-action="start">시작</button>

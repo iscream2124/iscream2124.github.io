@@ -52,9 +52,13 @@
   var viewBtn = card.querySelector('[data-action="view"]');
   var soundBtn = card.querySelector('[data-action="sound"]');
   var soundText = card.querySelector('[data-sound-text]');
-  var sector = card.querySelector('.disc-sector');
+  var ring = card.querySelector('.disc-ring');
   var knob = card.querySelector('.disc-knob');
   var svg = card.querySelector('.disc');
+  var minInput = card.querySelector('[data-custom-min]');
+  var secInput = card.querySelector('[data-custom-sec]');
+  var customForm = card.querySelector('[data-custom-form]');
+  var chipButtons = card.querySelectorAll('[data-preset]');
 
   var baseTitle = document.title;
   var params = new URLSearchParams(window.location.search);
@@ -96,26 +100,16 @@
     view = params.get('view') === 'disc' ? 'disc' : 'digital';
   }
 
-  /* ---------- disc geometry ---------- */
+  /* ---------- disc geometry (ring gauge) ---------- */
 
-  var R = 86;
+  var R = ring ? parseFloat(ring.getAttribute('r')) || 82 : 82;
+  var CIRC = 2 * Math.PI * R;
   var CX = 100;
   var CY = 100;
 
   function pointAt(fraction) {
     var a = (fraction * 360 - 90) * Math.PI / 180;
     return [CX + R * Math.cos(a), CY + R * Math.sin(a)];
-  }
-
-  function sectorPath(fraction) {
-    if (fraction >= 0.9999) {
-      return 'M ' + CX + ' ' + CY + ' m ' + (-R) + ' 0 a ' + R + ' ' + R + ' 0 1 0 ' + (2 * R) + ' 0 a ' + R + ' ' + R + ' 0 1 0 ' + (-2 * R) + ' 0 Z';
-    }
-    if (fraction <= 0.0001) return '';
-    var end = pointAt(fraction);
-    var large = fraction > 0.5 ? 1 : 0;
-    return 'M ' + CX + ' ' + CY + ' L ' + CX + ' ' + (CY - R) +
-      ' A ' + R + ' ' + R + ' 0 ' + large + ' 1 ' + end[0].toFixed(2) + ' ' + end[1].toFixed(2) + ' Z';
   }
 
   // 60 minute ticks, every fifth longer — drawn once.
@@ -138,7 +132,7 @@
       line.setAttribute('stroke-linecap', 'round');
       g.appendChild(line);
     }
-    svg.insertBefore(g, sector);
+    svg.appendChild(g);
   }
 
   /* ---------- audio ---------- */
@@ -214,9 +208,12 @@
       digits.classList.toggle('is-done', done);
     }
 
-    if (sector) sector.setAttribute('d', sectorPath(totalMs > 0 ? now / totalMs : 0));
+    var frac = totalMs > 0 ? now / totalMs : 0;
+    if (ring) {
+      ring.setAttribute('stroke-dasharray', CIRC.toFixed(2));
+      ring.setAttribute('stroke-dashoffset', (CIRC * (1 - frac)).toFixed(2));
+    }
     if (knob) {
-      var frac = totalMs > 0 ? now / totalMs : 0;
       if (frac >= 0.9999 || frac <= 0.0001) {
         knob.style.display = 'none';
       } else {
@@ -314,6 +311,40 @@
       return;
     }
     render();
+  }
+
+  function syncLengthInputs() {
+    var mins = totalMs / 60000;
+    var mm = Math.floor(mins);
+    var ss = Math.round((mins - mm) * 60);
+    if (ss === 60) { mm += 1; ss = 0; }
+    if (minInput && minInput.value !== String(mm)) minInput.value = String(mm);
+    if (secInput) {
+      var sv = String(ss).padStart(2, '0');
+      if (secInput.value !== sv) secInput.value = sv;
+    }
+    for (var i = 0; i < chipButtons.length; i++) {
+      var target = parseFloat(chipButtons[i].getAttribute('data-preset'));
+      chipButtons[i].setAttribute('aria-pressed', Math.abs(mins - target) < 0.001 ? 'true' : 'false');
+    }
+  }
+
+  /** Set a new timer length (minutes, fractions allowed) and optionally start it. */
+  function setDuration(minutes, autoStart) {
+    var ms = Math.round(minutes * 60000);
+    if (!isFinite(ms) || ms <= 0) ms = 60000;
+    if (ms > 600 * 60000) ms = 600 * 60000;
+    stopLoop();
+    running = false;
+    done = false;
+    totalMs = ms;
+    baseMs = ms;
+    remainingMs = ms;
+    document.body.classList.remove('bell-flash');
+    if (lengthEl) lengthEl.textContent = lengthLabel(totalMs);
+    syncLengthInputs();
+    render();
+    if (autoStart) start();
   }
 
   function finish() {
@@ -419,6 +450,27 @@
     }
   });
 
+  for (var c = 0; c < chipButtons.length; c++) {
+    chipButtons[c].addEventListener('click', function () {
+      setDuration(parseFloat(this.getAttribute('data-preset')), true);
+    });
+  }
+
+  if (customForm) {
+    customForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+      var mm = parseInt(minInput && minInput.value, 10);
+      var ss = parseInt(secInput && secInput.value, 10);
+      if (!isFinite(mm) || mm < 0) mm = 0;
+      if (!isFinite(ss) || ss < 0) ss = 0;
+      if (ss > 59) ss = 59;
+      if (mm > 600) mm = 600;
+      var minutes = mm + ss / 60;
+      if (minutes <= 0) minutes = 1;
+      setDuration(minutes, true);
+    });
+  }
+
   document.addEventListener('keydown', function (event) {
     if (event.metaKey || event.ctrlKey || event.altKey) return;
     var el = event.target;
@@ -462,6 +514,7 @@
     document.removeEventListener('pointerdown', once);
   }, { once: true });
 
+  syncLengthInputs();
   render();
   window.addEventListener('pagehide', function () { stopLoop(); });
 })();
