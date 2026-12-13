@@ -1048,6 +1048,10 @@ body.fullscreen .controls:hover, body.fullscreen .controls:focus-within { opacit
   .layout { padding: 20px 14px 60px; }
   .timer-card { padding: 14px 14px 16px; border-radius: 20px; }
   .timer-top { font-size: 0.74rem; }
+  /* keep the Start button on the first screen of a phone */
+  .timer-stage { min-height: 200px; }
+  .length-bar { gap: 6px; padding-top: 10px; }
+  .chip-btn { padding: 5px 10px; font-size: 0.78rem; }
   .controls { gap: 6px; }
   .btn { padding: 9px 12px; font-size: 0.84rem; }
   .cards { grid-template-columns: minmax(0, 1fr); }
