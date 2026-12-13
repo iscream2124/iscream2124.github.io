@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<script>(function(){try{var t=localStorage.getItem('ct-theme');if(t==='dark'||t==='projector'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>단원평가 타이머 · 퍼가기용 타이머</title>
+<meta name="description" content="단원평가 40분을 공정하게 재는 무료 타이머. 큰 숫자로 남은 시간을 보여 주고, 마지막 5분에 색이 바뀌어 답안 정리 시간을 알려 줍니다.">
+<meta name="robots" content="noindex,follow">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f8fafc">
+<link rel="canonical" href="https://iscream2124.github.io/classroom-timer/ko/unit-test-timer/">
+<link rel="alternate" hreflang="ko" href="https://iscream2124.github.io/classroom-timer/ko/unit-test-timer/">
+<link rel="alternate" hreflang="x-default" href="https://iscream2124.github.io/classroom-timer/ko/unit-test-timer/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Classroom Timer">
+<meta property="og:title" content="단원평가 타이머 · 퍼가기용 타이머">
+<meta property="og:description" content="단원평가 40분을 공정하게 재는 무료 타이머. 큰 숫자로 남은 시간을 보여 주고, 마지막 5분에 색이 바뀌어 답안 정리 시간을 알려 줍니다.">
+<meta property="og:url" content="https://iscream2124.github.io/classroom-timer/ko/unit-test-timer/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="단원평가 타이머 · 퍼가기용 타이머">
+<meta name="twitter:description" content="단원평가 40분을 공정하게 재는 무료 타이머. 큰 숫자로 남은 시간을 보여 주고, 마지막 5분에 색이 바뀌어 답안 정리 시간을 알려 줍니다.">
+<link rel="icon" href="/classroom-timer/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/classroom-timer/assets/style.css">
+
+</head>
+<body class="embed-body">
+<main class="embed-wrap">
+  <section class="timer-card" data-timer
+  data-minutes="40" data-silent="0"
+  data-view="digital" data-label="단원평가 타이머" aria-label="단원평가 타이머 timer">
+  <div class="timer-top">
+    <span class="status" data-status="ready">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span data-status-text>준비</span>
+    </span>
+    <span class="timer-length">40분</span>
+  </div>
+  <div class="timer-stage">
+    <div class="disc-wrap" aria-hidden="true">
+      <svg class="disc" viewBox="0 0 200 200" role="img" aria-label="단원평가 타이머 visual timer">
+        <circle class="disc-track" cx="100" cy="100" r="82"></circle>
+        <circle class="disc-ring" cx="100" cy="100" r="82" stroke-dasharray="515.22" stroke-dashoffset="0" transform="rotate(-90 100 100)"></circle>
+        <circle class="disc-knob" cx="100" cy="18" r="7"></circle>
+      </svg>
+    </div>
+    <div class="digits" data-digits>40:00</div>
+  </div>
+  <div class="length-bar">
+    <span class="length-label">빠른 시간</span>
+    <div class="chips"><button class="chip-btn" type="button" data-preset="1" aria-pressed="false">1분</button><button class="chip-btn" type="button" data-preset="3" aria-pressed="false">3분</button><button class="chip-btn" type="button" data-preset="5" aria-pressed="false">5분</button><button class="chip-btn" type="button" data-preset="10" aria-pressed="false">10분</button><button class="chip-btn" type="button" data-preset="15" aria-pressed="false">15분</button><button class="chip-btn" type="button" data-preset="20" aria-pressed="false">20분</button></div>
+    <form class="custom-length" data-custom-form>
+      <input type="number" inputmode="numeric" min="0" max="600" step="1" value="40" data-custom-min aria-label="분">
+      <span class="unit">분</span>
+      <span class="sep">:</span>
+      <input type="number" inputmode="numeric" min="0" max="59" step="5" value="00" data-custom-sec aria-label="초">
+      <span class="unit">초</span>
+      <button class="btn btn-sm" type="submit">설정</button>
+    </form>
+  </div>
+  <div class="controls">
+    <button class="btn btn-primary" type="button" data-action="start">시작</button>
+    <button class="btn" type="button" data-action="reset">리셋</button>
+    <button class="btn" type="button" data-action="plus">+1분</button>
+    <button class="btn" type="button" data-action="view" aria-pressed="false">원판 보기</button>
+    <button class="btn btn-icon" type="button" data-action="sound" aria-pressed="true" aria-label="소리 켜짐">
+      <span data-sound-text>소리 켜짐</span>
+    </button>
+    <button class="btn btn-icon" type="button" data-action="fullscreen" aria-label="전체화면">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 15v5h-5M20 9V4h-5M4 15v5h5"/></svg>
+      <span>전체화면</span>
+    </button>
+  </div>
+  <p class="keys">Space 시작·일시정지 · R 리셋 · F 전체화면 · +1분 시간 추가</p>
+</section>
+</main>
+<script src="/classroom-timer/assets/timer.js" defer></script>
+</body>
+</html>
