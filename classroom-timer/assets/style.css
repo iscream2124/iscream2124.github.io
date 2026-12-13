@@ -1034,8 +1034,10 @@ body.fullscreen .controls:hover, body.fullscreen .controls:focus-within { opacit
 @media (max-width: 720px) {
   .header-inner { padding: 10px 14px; gap: 8px; }
   .brand span:last-child { display: none; }
-  .header-nav { gap: 2px; }
-  .header-nav > a { padding: 8px 8px; font-size: 0.82rem; }
+  .header-nav { gap: 2px; flex-wrap: nowrap; }
+  .header-nav > a { padding: 8px 8px; font-size: 0.82rem; white-space: nowrap; }
+  /* the home link lives in the footer on phones; keep the language switch */
+  .header-nav > a:first-of-type { display: none; }
   .theme-switch { margin-right: 0; }
   .theme-switch .theme-label { display: none; }
   .theme-switch button { padding: 7px 8px; }
