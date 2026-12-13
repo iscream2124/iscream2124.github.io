@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /classroom-timer/embed/
+Disallow: /classroom-timer/ko/embed/
+
+Sitemap: https://iscream2124.github.io/classroom-timer/sitemap.xml

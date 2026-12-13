@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>15 Minute Group Work Timer · embedded timer</title>
+<meta name="description" content="A free 15 minute group work timer for the classroom: a visible countdown, roles guidance and a bell that ends every group at the same time.">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#0b241d">
+<link rel="canonical" href="https://iscream2124.github.io/classroom-timer/15-minute-group-work-timer/">
+<link rel="alternate" hreflang="en" href="https://iscream2124.github.io/classroom-timer/15-minute-group-work-timer/">
+<link rel="alternate" hreflang="x-default" href="https://iscream2124.github.io/classroom-timer/15-minute-group-work-timer/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Classroom Timer">
+<meta property="og:title" content="15 Minute Group Work Timer · embedded timer">
+<meta property="og:description" content="A free 15 minute group work timer for the classroom: a visible countdown, roles guidance and a bell that ends every group at the same time.">
+<meta property="og:url" content="https://iscream2124.github.io/classroom-timer/15-minute-group-work-timer/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/classroom-timer/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/classroom-timer/assets/style.css">
+
+</head>
+<body class="embed-body">
+<main class="embed-wrap">
+  <section class="timer-card" data-timer
+  data-minutes="15" data-silent="0"
+  data-view="digital" data-label="15 Minute Group Work Timer" aria-label="15 Minute Group Work Timer timer">
+  <div class="timer-top">
+    <span class="status" data-status="ready">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span data-status-text>Ready</span>
+    </span>
+    <span class="timer-length">15 minutes</span>
+  </div>
+  <div class="timer-stage">
+    <div class="disc-wrap" aria-hidden="true">
+      <svg class="disc" viewBox="0 0 200 200" role="img" aria-label="15 Minute Group Work Timer visual timer">
+        <circle class="disc-track" cx="100" cy="100" r="86"></circle>
+        <path class="disc-sector" d=""></path>
+        <circle class="disc-knob" cx="100" cy="86" r="5"></circle>
+      </svg>
+    </div>
+    <div class="digits" data-digits>15:00</div>
+  </div>
+  <div class="controls">
+    <button class="btn btn-primary" type="button" data-action="start">Start</button>
+    <button class="btn" type="button" data-action="reset">Reset</button>
+    <button class="btn" type="button" data-action="plus">+1 min</button>
+    <button class="btn" type="button" data-action="view" aria-pressed="false">Disc view</button>
+    <button class="btn btn-icon" type="button" data-action="sound" aria-pressed="true" aria-label="Sound on">
+      <span data-sound-text>Sound on</span>
+    </button>
+    <button class="btn btn-icon" type="button" data-action="fullscreen" aria-label="Fullscreen">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 15v5h-5M20 9V4h-5M4 15v5h5"/></svg>
+      <span>Fullscreen</span>
+    </button>
+  </div>
+  <p class="keys">Space start / pause · R reset · F full screen · +1 min to add time</p>
+</section>
+</main>
+<script src="/classroom-timer/assets/timer.js" defer></script>
+</body>
+</html>
