@@ -58,7 +58,7 @@
 
     var filter = 'all';
     var query = '';
-    var suffix = (countEl && countEl.getAttribute('data-count-suffix')) || (isKo ? '개 타이머' : 'timers');
+    var suffix = (countEl && countEl.getAttribute('data-count-suffix')) || (isKo ? '개 타이머' : ' timers');
 
     function matches(card) {
       if (filter !== 'all') {
@@ -89,7 +89,7 @@
         }
         groups[g].hidden = !any;
       }
-      if (countEl) countEl.textContent = shown + ' ' + suffix;
+      if (countEl) countEl.textContent = shown + suffix;
       if (emptyEl) emptyEl.classList.toggle('is-visible', shown === 0);
     }
 
