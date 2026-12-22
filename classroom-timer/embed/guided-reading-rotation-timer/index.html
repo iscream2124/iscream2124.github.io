@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>(function(){try{var t=localStorage.getItem('ct-theme');if(t==='dark'||t==='projector'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Guided Reading Rotation Timer · embedded timer</title>
+<meta name="description" content="A free guided reading rotation timer: four groups, 15 minutes each and 2 minutes to move, with a bell the whole class can follow.">
+<meta name="robots" content="noindex,follow">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f8fafc">
+<link rel="canonical" href="https://iscream2124.github.io/classroom-timer/guided-reading-rotation-timer/">
+<link rel="alternate" hreflang="en" href="https://iscream2124.github.io/classroom-timer/guided-reading-rotation-timer/">
+<link rel="alternate" hreflang="x-default" href="https://iscream2124.github.io/classroom-timer/guided-reading-rotation-timer/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Classroom Timer">
+<meta property="og:title" content="Guided Reading Rotation Timer · embedded timer">
+<meta property="og:description" content="A free guided reading rotation timer: four groups, 15 minutes each and 2 minutes to move, with a bell the whole class can follow.">
+<meta property="og:url" content="https://iscream2124.github.io/classroom-timer/guided-reading-rotation-timer/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Guided Reading Rotation Timer · embedded timer">
+<meta name="twitter:description" content="A free guided reading rotation timer: four groups, 15 minutes each and 2 minutes to move, with a bell the whole class can follow.">
+<link rel="icon" href="/classroom-timer/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/classroom-timer/assets/style.css">
+
+</head>
+<body class="embed-body">
+<main class="embed-wrap">
+  <section class="timer-card" data-timer
+  data-minutes="15" data-silent="0"
+  data-view="digital" data-label="Guided Reading Rotation Timer" aria-label="Guided Reading Rotation Timer timer">
+  <div class="timer-top">
+    <span class="status" data-status="ready">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span data-status-text>Ready</span>
+    </span>
+    <span class="timer-length">15 minutes</span>
+  </div>
+  <div class="timer-stage">
+    <div class="disc-wrap" aria-hidden="true">
+      <svg class="disc" viewBox="0 0 200 200" role="img" aria-label="Guided Reading Rotation Timer visual timer">
+        <circle class="disc-track" cx="100" cy="100" r="82"></circle>
+        <circle class="disc-ring" cx="100" cy="100" r="82" stroke-dasharray="515.22" stroke-dashoffset="0" transform="rotate(-90 100 100)"></circle>
+        <circle class="disc-knob" cx="100" cy="18" r="7"></circle>
+      </svg>
+    </div>
+    <div class="digits" data-digits>15:00</div>
+  </div>
+  <div class="length-bar">
+    <span class="length-label">Quick start</span>
+    <div class="chips"><button class="chip-btn" type="button" data-preset="1" aria-pressed="false">1m</button><button class="chip-btn" type="button" data-preset="3" aria-pressed="false">3m</button><button class="chip-btn" type="button" data-preset="5" aria-pressed="false">5m</button><button class="chip-btn" type="button" data-preset="10" aria-pressed="false">10m</button><button class="chip-btn" type="button" data-preset="15" aria-pressed="true">15m</button><button class="chip-btn" type="button" data-preset="20" aria-pressed="false">20m</button></div>
+    <form class="custom-length" data-custom-form>
+      <input type="number" inputmode="numeric" min="0" max="600" step="1" value="15" data-custom-min aria-label="Minutes">
+      <span class="unit">m</span>
+      <span class="sep">:</span>
+      <input type="number" inputmode="numeric" min="0" max="59" step="5" value="00" data-custom-sec aria-label="Seconds">
+      <span class="unit">s</span>
+      <button class="btn btn-sm" type="submit">Set</button>
+    </form>
+  </div>
+  <div class="controls">
+    <button class="btn btn-primary" type="button" data-action="start">Start</button>
+    <button class="btn" type="button" data-action="reset">Reset</button>
+    <button class="btn" type="button" data-action="plus">+1 min</button>
+    <button class="btn" type="button" data-action="view" aria-pressed="false">Disc view</button>
+    <button class="btn btn-icon" type="button" data-action="sound" aria-pressed="true" aria-label="Sound on">
+      <span data-sound-text>Sound on</span>
+    </button>
+    <button class="btn btn-icon" type="button" data-action="fullscreen" aria-label="Fullscreen">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 15v5h-5M20 9V4h-5M4 15v5h5"/></svg>
+      <span>Fullscreen</span>
+    </button>
+  </div>
+  <p class="keys">Space start / pause · R reset · F full screen · +1 min to add time</p>
+</section>
+</main>
+<script src="/classroom-timer/assets/timer.js" defer></script>
+</body>
+</html>

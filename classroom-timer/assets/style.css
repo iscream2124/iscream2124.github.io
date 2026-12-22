@@ -701,6 +701,54 @@ body.bell-flash .timer-card:not(.is-calm) {
   opacity: 0.9;
 }
 
+/* timing table + spoken lines: the per-page plan that makes each timer page different */
+.plan-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.plan-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+.plan-table th,
+.plan-table td {
+  text-align: left;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.plan-table thead th {
+  color: var(--faint);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+.plan-table tbody th {
+  color: var(--ink);
+  font-weight: 650;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.plan-table tr:last-child th,
+.plan-table tr:last-child td { border-bottom: 0; }
+.plan-note {
+  margin: 14px 0 0;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.say-lines { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; color: var(--ink); }
+.say-lines li {
+  padding: 10px 14px;
+  border-left: 3px solid var(--brand);
+  background: var(--surface-2);
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+}
+
 .faq { display: grid; gap: 8px; }
 .faq-item {
   border: 1px solid var(--line);

@@ -1,195 +1,227 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>J - 홈페이지</title>
-    <link rel="stylesheet" href="styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Classroom Timer — Free Online Timers for Teachers</title>
+<meta name="description" content="Free classroom timers for teachers: a visual disc, large digits, full screen for projectors and smartboards, and a school bell. No sign-up, no install — open and teach.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#f5f7fb">
+<link rel="canonical" href="https://iscream2124.github.io/">
+<link rel="alternate" hreflang="en" href="https://iscream2124.github.io/">
+<link rel="alternate" hreflang="ko" href="https://iscream2124.github.io/classroom-timer/ko/">
+<link rel="alternate" hreflang="x-default" href="https://iscream2124.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Classroom Timer">
+<meta property="og:title" content="Classroom Timer — Free Online Timers for Teachers">
+<meta property="og:description" content="Free classroom timers for teachers: a visual disc, large digits, full screen for projectors and smartboards, and a school bell. No sign-up, no install.">
+<meta property="og:url" content="https://iscream2124.github.io/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Classroom Timer — Free Online Timers for Teachers">
+<meta name="twitter:description" content="Free classroom timers for teachers: a visual disc, large digits, full screen for projectors and smartboards, and a school bell. No sign-up, no install.">
+<link rel="icon" href="/classroom-timer/assets/favicon.svg" type="image/svg+xml">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5997692237696134" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Classroom Timer","url":"https://iscream2124.github.io/","description":"Free classroom timers for teachers — visual disc, full screen, school bell, no sign-up.","inLanguage":["en","ko"]}</script>
+<style>
+  :root {
+    --bg: #f5f7fb;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --ink: #0f172a;
+    --muted: #475569;
+    --faint: #64748b;
+    --line: #e3e8f0;
+    --brand: #4f46e5;
+    --brand-hover: #4338ca;
+    --brand-soft: #eef2ff;
+    --radius: 22px;
+    --shadow: 0 18px 40px -28px rgba(15, 23, 42, 0.35), 0 2px 8px rgba(15, 23, 42, 0.04);
+    --sans: "Inter", "Pretendard", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--brand); }
+  .wrap { width: min(1080px, 100% - 40px); margin: 0 auto; }
+
+  header.site {
+    background: rgba(248, 250, 252, 0.9);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(8px);
+  }
+  .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-weight: 700; letter-spacing: -0.01em; }
+  .brand-mark {
+    display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 10px;
+    background: var(--brand); color: #fff;
+  }
+  nav.top { display: flex; gap: 18px; align-items: center; font-size: 0.95rem; }
+  nav.top a { color: var(--muted); text-decoration: none; font-weight: 600; }
+  nav.top a:hover { color: var(--brand); }
+
+  main { padding: 56px 0 40px; }
+  .hero { max-width: 780px; }
+  .eyebrow { margin: 0 0 10px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--brand); }
+  h1 { margin: 0 0 18px; font-size: clamp(2.1rem, 5vw, 3.3rem); line-height: 1.12; letter-spacing: -0.03em; }
+  .lede { margin: 0 0 14px; font-size: 1.12rem; color: var(--muted); }
+  .hero p + p { margin-top: 14px; color: var(--muted); font-size: 1.02rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 26px 0 0; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 999px;
+    font-weight: 700; text-decoration: none; border: 1px solid transparent;
+  }
+  .btn-primary { background: var(--brand); color: #fff; }
+  .btn-primary:hover { background: var(--brand-hover); }
+  .btn-ghost { background: var(--surface); color: var(--ink); border-color: var(--line); }
+  .btn-ghost:hover { border-color: var(--brand); color: var(--brand); }
+
+  section.block { margin-top: 56px; }
+  section.block h2 { margin: 0 0 6px; font-size: 1.55rem; letter-spacing: -0.02em; }
+  .section-note { margin: 0 0 20px; color: var(--faint); font-size: 0.98rem; }
+
+  .cards { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+  .card {
+    display: flex; flex-direction: column; gap: 8px; padding: 20px; border-radius: var(--radius);
+    background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow);
+    color: var(--ink); text-decoration: none; transition: border-color .15s ease, transform .15s ease;
+  }
+  .card:hover { border-color: var(--brand); transform: translateY(-1px); }
+  .card-title { font-weight: 700; font-size: 1.05rem; }
+  .card-desc { color: var(--muted); font-size: 0.92rem; }
+  .card-meta { margin-top: auto; align-self: flex-start; padding: 3px 10px; border-radius: 999px; background: var(--brand-soft); color: var(--brand); font-size: 0.78rem; font-weight: 700; }
+
+  .features { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin: 0; padding: 0; list-style: none; }
+  .features li { padding: 16px 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; color: var(--muted); font-size: 0.95rem; }
+  .features strong { display: block; color: var(--ink); font-size: 1rem; margin-bottom: 2px; }
+
+  .ko-panel {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+    margin-top: 56px; padding: 22px 24px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  }
+  .ko-panel h2 { margin: 0 0 4px; font-size: 1.25rem; }
+  .ko-panel p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+  footer.site { margin-top: 56px; padding: 24px 0 40px; border-top: 1px solid var(--line); color: var(--faint); font-size: 0.9rem; }
+  footer.site .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+  footer.site a { color: var(--muted); text-decoration: none; margin-right: 16px; }
+  footer.site a:hover { color: var(--brand); }
+  footer.site p { margin: 0; }
+</style>
 </head>
 <body>
-    <!-- 네비게이션 -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <div class="nav-logo">
-                <h2>J</h2>
-            </div>
-            <ul class="nav-menu">
-                <li class="nav-item">
-                    <a href="#home" class="nav-link">홈</a>
-                </li>
-                <li class="nav-item">
-                    <a href="#about" class="nav-link">소개</a>
-                </li>
-                <li class="nav-item">
-                    <a href="#portfolio" class="nav-link">포트폴리오</a>
-                </li>
-                <li class="nav-item">
-                    <a href="#contact" class="nav-link">연락처</a>
-                </li>
-            </ul>
-            <div class="hamburger">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
-            </div>
-        </div>
+<header class="site">
+  <div class="wrap header-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 12V4"/><path d="M12 12l6 4"/></svg>
+      </span>
+      <span>Classroom Timer</span>
+    </a>
+    <nav class="top" aria-label="Primary">
+      <a href="/classroom-timer/">All timers</a>
+      <a href="/classroom-timer/ko/" lang="ko">한국어</a>
     </nav>
+  </div>
+</header>
 
-    <!-- 메인 섹션 -->
-    <section id="home" class="hero">
-        <div class="hero-container">
-            <div class="hero-content">
-                <h1 class="hero-title">안녕하세요, <span class="highlight">J</span>입니다</h1>
-                <p class="hero-subtitle">창의적이고 열정적인 개발자</p>
-                <div class="hero-buttons">
-                    <a href="#portfolio" class="btn btn-primary">포트폴리오 보기</a>
-                    <a href="#contact" class="btn btn-secondary">연락하기</a>
-                </div>
-            </div>
-            <div class="hero-image">
-                <div class="profile-card">
-                    <div class="profile-image">
-                        <i class="fas fa-user"></i>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow">Free · No sign-up · Browser only</p>
+    <h1>Classroom timers that keep a lesson on track</h1>
+    <p class="lede">Classroom Timer is a free set of online timers made for teachers. Open a timer in any browser — no account, no install — and put the time left on the board for the whole class.</p>
+    <p>Each timer shows the remaining time two ways: large digits that are easy to read from the back row, and a round colour disc that empties as the time runs out, which younger pupils understand before they can read a clock. Press F or the Fullscreen button and the countdown fills a projector or smartboard with nothing else in the way. A school bell rings when the count reaches zero, so you can teach instead of watching the clock.</p>
+    <p>The timers are built around the moments a school day really has: 30 seconds to line up, one minute for a hands-up check, five minutes to tidy up, ten for a brain break, and 45 minutes for a full class period or a quiet test. You can type any length in minutes and seconds, pause the count for an announcement, and the timer picks up with the time that is left.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="/classroom-timer/">Browse all 60 timers →</a>
+      <a class="btn btn-ghost" href="/classroom-timer/ko/" lang="ko">한국어 교실 타이머</a>
+    </div>
+  </section>
 
-    <!-- 소개 섹션 -->
-    <section id="about" class="about">
-        <div class="container">
-            <h2 class="section-title">소개</h2>
-            <div class="about-content">
-                <div class="about-text">
-                    <h3>안녕하세요!</h3>
-                    <p>저는 창의적이고 열정적인 개발자 J입니다. 사용자 경험을 중시하며, 깔끔하고 효율적인 코드를 작성하는 것을 좋아합니다.</p>
-                    <p>새로운 기술을 배우고 도전하는 것을 즐기며, 팀워크를 중시합니다.</p>
-                    
-                    <div class="skills">
-                        <h4>주요 기술</h4>
-                        <div class="skill-tags">
-                            <span class="skill-tag">HTML/CSS</span>
-                            <span class="skill-tag">JavaScript</span>
-                            <span class="skill-tag">React</span>
-                            <span class="skill-tag">Node.js</span>
-                            <span class="skill-tag">Python</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="about-stats">
-                    <div class="stat-item">
-                        <h3>3+</h3>
-                        <p>년 경력</p>
-                    </div>
-                    <div class="stat-item">
-                        <h3>20+</h3>
-                        <p>완료 프로젝트</p>
-                    </div>
-                    <div class="stat-item">
-                        <h3>100%</h3>
-                        <p>만족도</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+  <section class="block" aria-labelledby="popular">
+    <h2 id="popular">Popular classroom timers</h2>
+    <p class="section-note">A few of the lengths teachers reach for most. Every timer is free and opens straight into the countdown.</p>
+    <div class="cards">
+      <a class="card" href="/classroom-timer/30-second-classroom-timer/">
+        <span class="card-title">30 Second Classroom Timer</span>
+        <span class="card-desc">Half a minute to line up, hand in or settle — the shortest block the class can share.</span>
+        <span class="card-meta">30 seconds</span>
+      </a>
+      <a class="card" href="/classroom-timer/1-minute-classroom-timer/">
+        <span class="card-title">1 Minute Classroom Timer</span>
+        <span class="card-desc">Sixty seconds for one presentation, one written sentence or a quick check.</span>
+        <span class="card-meta">1 minute</span>
+      </a>
+      <a class="card" href="/classroom-timer/5-minute-classroom-timer/">
+        <span class="card-title">5 Minute Classroom Timer</span>
+        <span class="card-desc">Five minutes is the most used block in a classroom: a starter, a tidy-up, a partner task.</span>
+        <span class="card-meta">5 minutes</span>
+      </a>
+      <a class="card" href="/classroom-timer/10-minute-classroom-timer/">
+        <span class="card-title">10 Minute Classroom Timer</span>
+        <span class="card-desc">Ten minutes is long enough for real work and short enough to keep the pace.</span>
+        <span class="card-meta">10 minutes</span>
+      </a>
+      <a class="card" href="/classroom-timer/brain-break-timer/">
+        <span class="card-title">Brain Break Timer</span>
+        <span class="card-desc">A three minute movement break works best when the class can see its end.</span>
+        <span class="card-meta">3 minutes</span>
+      </a>
+      <a class="card" href="/classroom-timer/clean-up-timer/">
+        <span class="card-title">Clean Up Timer for the Classroom</span>
+        <span class="card-desc">Two minutes is enough to reset a room when every student can see the clock.</span>
+        <span class="card-meta">2 minutes</span>
+      </a>
+      <a class="card" href="/classroom-timer/45-minute-class-timer/">
+        <span class="card-title">45 Minute Class Timer</span>
+        <span class="card-desc">A full lesson period, a test or a silent study block, tracked to the second.</span>
+        <span class="card-meta">45 minutes</span>
+      </a>
+      <a class="card" href="/classroom-timer/">
+        <span class="card-title">All classroom timers →</span>
+        <span class="card-desc">Sixty English timers for routines, age groups, subjects and seasons, with search and length filters.</span>
+        <span class="card-meta">60 timers</span>
+      </a>
+    </div>
+  </section>
 
-    <!-- 포트폴리오 섹션 -->
-    <section id="portfolio" class="portfolio">
-        <div class="container">
-            <h2 class="section-title">포트폴리오</h2>
-            <div class="portfolio-grid">
-                <div class="portfolio-item">
-                    <div class="portfolio-image">
-                        <i class="fas fa-laptop-code"></i>
-                    </div>
-                    <div class="portfolio-content">
-                        <h3>웹 애플리케이션</h3>
-                        <p>사용자 친화적인 웹 애플리케이션 개발</p>
-                        <a href="#" class="portfolio-link">자세히 보기</a>
-                    </div>
-                </div>
-                <div class="portfolio-item">
-                    <div class="portfolio-image">
-                        <i class="fas fa-mobile-alt"></i>
-                    </div>
-                    <div class="portfolio-content">
-                        <h3>모바일 앱</h3>
-                        <p>반응형 모바일 애플리케이션</p>
-                        <a href="#" class="portfolio-link">자세히 보기</a>
-                    </div>
-                </div>
-                <div class="portfolio-item">
-                    <div class="portfolio-image">
-                        <i class="fas fa-chart-line"></i>
-                    </div>
-                    <div class="portfolio-content">
-                        <h3>데이터 분석</h3>
-                        <p>데이터 시각화 및 분석 도구</p>
-                        <a href="#" class="portfolio-link">자세히 보기</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+  <section class="block" aria-labelledby="features">
+    <h2 id="features">What every timer does</h2>
+    <ul class="features">
+      <li><strong>Visual disc or digits</strong>A colour disc shrinks as time passes — one button switches to large digits.</li>
+      <li><strong>Full screen</strong>Press F or the Fullscreen button for a projector, smartboard or TV with no menus showing.</li>
+      <li><strong>School bell</strong>A clear bell rings at zero, and the status turns amber in the final stretch before the end.</li>
+      <li><strong>No sign-up, no install</strong>Free to use in class, offline once loaded, and ads stay beside and below the timer — never over the display.</li>
+    </ul>
+  </section>
 
-    <!-- 연락처 섹션 -->
-    <section id="contact" class="contact">
-        <div class="container">
-            <h2 class="section-title">연락처</h2>
-            <div class="contact-content">
-                <div class="contact-info">
-                    <h3>연락해주세요!</h3>
-                    <p>새로운 프로젝트나 협업에 관심이 있으시다면 언제든 연락주세요.</p>
-                    
-                    <div class="contact-items">
-                        <div class="contact-item">
-                            <i class="fas fa-envelope"></i>
-                            <span>hello@example.com</span>
-                        </div>
-                        <div class="contact-item">
-                            <i class="fas fa-phone"></i>
-                            <span>010-1234-5678</span>
-                        </div>
-                        <div class="contact-item">
-                            <i class="fas fa-map-marker-alt"></i>
-                            <span>서울, 대한민국</span>
-                        </div>
-                    </div>
-                    
-                    <div class="social-links">
-                        <a href="#" class="social-link"><i class="fab fa-github"></i></a>
-                        <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
-                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
-                    </div>
-                </div>
-                
-                <form class="contact-form">
-                    <div class="form-group">
-                        <input type="text" placeholder="이름" required>
-                    </div>
-                    <div class="form-group">
-                        <input type="email" placeholder="이메일" required>
-                    </div>
-                    <div class="form-group">
-                        <textarea placeholder="메시지" rows="5" required></textarea>
-                    </div>
-                    <button type="submit" class="btn btn-primary">메시지 보내기</button>
-                </form>
-            </div>
-        </div>
-    </section>
+  <section class="ko-panel" lang="ko" aria-labelledby="ko-title">
+    <div>
+      <h2 id="ko-title">한국어 교실 타이머</h2>
+      <p>정리, 브레인 브레이크, 시험 감독, 모둠 활동 등 26가지 상황별 타이머를 한국어로 쓸 수 있습니다.</p>
+    </div>
+    <a class="btn btn-primary" href="/classroom-timer/ko/">한국어 타이머 보기 →</a>
+  </section>
+</main>
 
-    <!-- 푸터 -->
-    <footer class="footer">
-        <div class="container">
-            <p>&copy; 2024 J. All rights reserved.</p>
-        </div>
-    </footer>
-
-    <script src="script.js"></script>
+<footer class="site">
+  <div class="wrap footer-inner">
+    <p>&copy; 2026 Classroom Timer · Free classroom timers for teachers</p>
+    <p>
+      <a href="/classroom-timer/">All timers</a>
+      <a href="/classroom-timer/ko/" lang="ko">한국어</a>
+      <a href="/classroom-timer/privacy/">Privacy</a>
+      <a href="/classroom-timer/ko/privacy/" lang="ko">개인정보처리방침</a>
+    </p>
+  </div>
+</footer>
 </body>
 </html>
