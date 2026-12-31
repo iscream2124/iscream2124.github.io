@@ -2,13 +2,13 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://iscream2124.github.io/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
-<url>
+  <url>
     <loc>https://iscream2124.github.io/classroom-timer/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://iscream2124.github.io/classroom-timer/"/>
@@ -17,7 +17,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/ko/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://iscream2124.github.io/classroom-timer/"/>
@@ -26,7 +26,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/clean-up-timer/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://iscream2124.github.io/classroom-timer/clean-up-timer/"/>
@@ -35,7 +35,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/brain-break-timer/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://iscream2124.github.io/classroom-timer/brain-break-timer/"/>
@@ -43,7 +43,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/silent-reading-timer/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://iscream2124.github.io/classroom-timer/silent-reading-timer/"/>
@@ -52,7 +52,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/think-pair-share-timer/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://iscream2124.github.io/classroom-timer/think-pair-share-timer/"/>
@@ -60,7 +60,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/stations-rotation-timer/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://iscream2124.github.io/classroom-timer/stations-rotation-timer/"/>
@@ -68,7 +68,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/centers-rotation-timer/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://iscream2124.github.io/classroom-timer/centers-rotation-timer/"/>
@@ -76,7 +76,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/do-now-timer/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://iscream2124.github.io/classroom-timer/do-now-timer/"/>
@@ -84,7 +84,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/morning-work-timer/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://iscream2124.github.io/classroom-timer/morning-work-timer/"/>
@@ -92,7 +92,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/quick-write-timer/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://iscream2124.github.io/classroom-timer/quick-write-timer/"/>
@@ -100,7 +100,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/turn-and-talk-timer/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://iscream2124.github.io/classroom-timer/turn-and-talk-timer/"/>
@@ -108,7 +108,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/quiet-test-timer/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://iscream2124.github.io/classroom-timer/quiet-test-timer/"/>
@@ -117,7 +117,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/visual-timer-kindergarten/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://iscream2124.github.io/classroom-timer/visual-timer-kindergarten/"/>
@@ -126,7 +126,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/calm-down-sand-timer/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://iscream2124.github.io/classroom-timer/calm-down-sand-timer/"/>
@@ -134,7 +134,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/bell-ringer-timer/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://iscream2124.github.io/classroom-timer/bell-ringer-timer/"/>
@@ -142,7 +142,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/line-up-30-second-timer/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://iscream2124.github.io/classroom-timer/line-up-30-second-timer/"/>
@@ -150,7 +150,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/classroom-timer-full-screen/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://iscream2124.github.io/classroom-timer/classroom-timer-full-screen/"/>
@@ -159,7 +159,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/5-minute-classroom-timer/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://iscream2124.github.io/classroom-timer/5-minute-classroom-timer/"/>
@@ -168,7 +168,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/10-minute-classroom-timer/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://iscream2124.github.io/classroom-timer/10-minute-classroom-timer/"/>
@@ -176,7 +176,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/15-minute-group-work-timer/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://iscream2124.github.io/classroom-timer/15-minute-group-work-timer/"/>
@@ -184,7 +184,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/45-minute-class-timer/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://iscream2124.github.io/classroom-timer/45-minute-class-timer/"/>
@@ -192,7 +192,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/30-second-classroom-timer/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://iscream2124.github.io/classroom-timer/30-second-classroom-timer/"/>
@@ -200,7 +200,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/1-minute-classroom-timer/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://iscream2124.github.io/classroom-timer/1-minute-classroom-timer/"/>
@@ -208,7 +208,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/2-minute-classroom-timer/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://iscream2124.github.io/classroom-timer/2-minute-classroom-timer/"/>
@@ -216,7 +216,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/3-minute-classroom-timer/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://iscream2124.github.io/classroom-timer/3-minute-classroom-timer/"/>
@@ -224,7 +224,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/20-minute-classroom-timer/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://iscream2124.github.io/classroom-timer/20-minute-classroom-timer/"/>
@@ -232,7 +232,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/30-minute-classroom-timer/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://iscream2124.github.io/classroom-timer/30-minute-classroom-timer/"/>
@@ -240,7 +240,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/40-minute-class-timer/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://iscream2124.github.io/classroom-timer/40-minute-class-timer/"/>
@@ -248,7 +248,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/50-minute-class-timer/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://iscream2124.github.io/classroom-timer/50-minute-class-timer/"/>
@@ -256,7 +256,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/classroom-timer-without-music/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://iscream2124.github.io/classroom-timer/classroom-timer-without-music/"/>
@@ -264,7 +264,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/classroom-timer-no-ads/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://iscream2124.github.io/classroom-timer/classroom-timer-no-ads/"/>
@@ -272,7 +272,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/offline-classroom-timer/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://iscream2124.github.io/classroom-timer/offline-classroom-timer/"/>
@@ -280,7 +280,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/preschool-classroom-timer/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://iscream2124.github.io/classroom-timer/preschool-classroom-timer/"/>
@@ -288,7 +288,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/elementary-classroom-timer/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://iscream2124.github.io/classroom-timer/elementary-classroom-timer/"/>
@@ -296,7 +296,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/middle-school-classroom-timer/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://iscream2124.github.io/classroom-timer/middle-school-classroom-timer/"/>
@@ -304,7 +304,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/high-school-classroom-timer/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://iscream2124.github.io/classroom-timer/high-school-classroom-timer/"/>
@@ -312,7 +312,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/esl-classroom-timer/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://iscream2124.github.io/classroom-timer/esl-classroom-timer/"/>
@@ -320,7 +320,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/homeschool-timer/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://iscream2124.github.io/classroom-timer/homeschool-timer/"/>
@@ -328,7 +328,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/music-classroom-timer/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://iscream2124.github.io/classroom-timer/music-classroom-timer/"/>
@@ -336,7 +336,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/special-education-classroom-timer/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://iscream2124.github.io/classroom-timer/special-education-classroom-timer/"/>
@@ -344,7 +344,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/autism-classroom-visual-timer/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://iscream2124.github.io/classroom-timer/autism-classroom-visual-timer/"/>
@@ -352,7 +352,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/exit-ticket-timer/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://iscream2124.github.io/classroom-timer/exit-ticket-timer/"/>
@@ -360,7 +360,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/guided-reading-rotation-timer/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://iscream2124.github.io/classroom-timer/guided-reading-rotation-timer/"/>
@@ -368,7 +368,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/literacy-centers-rotation-timer/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://iscream2124.github.io/classroom-timer/literacy-centers-rotation-timer/"/>
@@ -376,7 +376,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/independent-work-timer/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://iscream2124.github.io/classroom-timer/independent-work-timer/"/>
@@ -384,7 +384,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/read-aloud-timer/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://iscream2124.github.io/classroom-timer/read-aloud-timer/"/>
@@ -392,7 +392,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/presentation-timer/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://iscream2124.github.io/classroom-timer/presentation-timer/"/>
@@ -400,7 +400,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/recess-countdown-timer/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://iscream2124.github.io/classroom-timer/recess-countdown-timer/"/>
@@ -408,7 +408,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/dismissal-timer/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://iscream2124.github.io/classroom-timer/dismissal-timer/"/>
@@ -416,7 +416,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/packing-up-timer/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://iscream2124.github.io/classroom-timer/packing-up-timer/"/>
@@ -424,7 +424,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/timer-for-google-slides/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://iscream2124.github.io/classroom-timer/timer-for-google-slides/"/>
@@ -432,7 +432,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/timer-for-powerpoint/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://iscream2124.github.io/classroom-timer/timer-for-powerpoint/"/>
@@ -440,7 +440,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/classroom-timer-for-smartboard/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://iscream2124.github.io/classroom-timer/classroom-timer-for-smartboard/"/>
@@ -448,7 +448,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/classroom-timer-for-projector/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://iscream2124.github.io/classroom-timer/classroom-timer-for-projector/"/>
@@ -456,7 +456,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/embed-classroom-timer/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://iscream2124.github.io/classroom-timer/embed-classroom-timer/"/>
@@ -464,7 +464,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/transition-timer/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://iscream2124.github.io/classroom-timer/transition-timer/"/>
@@ -472,7 +472,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/lesson-pacing-timer/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://iscream2124.github.io/classroom-timer/lesson-pacing-timer/"/>
@@ -480,7 +480,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/halloween-classroom-timer/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://iscream2124.github.io/classroom-timer/halloween-classroom-timer/"/>
@@ -488,7 +488,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/christmas-classroom-timer/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://iscream2124.github.io/classroom-timer/christmas-classroom-timer/"/>
@@ -496,7 +496,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/end-of-year-countdown-timer/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://iscream2124.github.io/classroom-timer/end-of-year-countdown-timer/"/>
@@ -504,7 +504,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/10-minute-timer-for-kids/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://iscream2124.github.io/classroom-timer/10-minute-timer-for-kids/"/>
@@ -512,7 +512,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/ko/smartboard-timer/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://iscream2124.github.io/classroom-timer/ko/smartboard-timer/"/>
@@ -521,7 +521,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/ko/visual-disc-timer/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://iscream2124.github.io/classroom-timer/ko/visual-disc-timer/"/>
@@ -529,7 +529,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/ko/group-5-min-timer/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://iscream2124.github.io/classroom-timer/ko/group-5-min-timer/"/>
@@ -538,7 +538,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/ko/break-10-min-timer/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://iscream2124.github.io/classroom-timer/ko/break-10-min-timer/"/>
@@ -546,7 +546,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/ko/presentation-order-timer/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://iscream2124.github.io/classroom-timer/ko/presentation-order-timer/"/>
@@ -554,7 +554,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/ko/1-min-speech-timer/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://iscream2124.github.io/classroom-timer/ko/1-min-speech-timer/"/>
@@ -562,7 +562,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/ko/quiet-focus-timer/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://iscream2124.github.io/classroom-timer/ko/quiet-focus-timer/"/>
@@ -571,7 +571,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/ko/elementary-visual-timer/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://iscream2124.github.io/classroom-timer/ko/elementary-visual-timer/"/>
@@ -580,7 +580,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/ko/quiz-silent-timer/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://iscream2124.github.io/classroom-timer/ko/quiz-silent-timer/"/>
@@ -589,7 +589,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/ko/cleanup-timer/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://iscream2124.github.io/classroom-timer/ko/cleanup-timer/"/>
@@ -598,7 +598,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/ko/morning-study-timer/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://iscream2124.github.io/classroom-timer/ko/morning-study-timer/"/>
@@ -606,7 +606,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/ko/going-home-timer/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://iscream2124.github.io/classroom-timer/ko/going-home-timer/"/>
@@ -614,7 +614,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/ko/lunch-timer/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://iscream2124.github.io/classroom-timer/ko/lunch-timer/"/>
@@ -622,7 +622,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/ko/dictation-timer/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://iscream2124.github.io/classroom-timer/ko/dictation-timer/"/>
@@ -630,7 +630,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/ko/unit-test-timer/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://iscream2124.github.io/classroom-timer/ko/unit-test-timer/"/>
@@ -638,7 +638,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/ko/exam-supervision-timer/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://iscream2124.github.io/classroom-timer/ko/exam-supervision-timer/"/>
@@ -646,7 +646,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/ko/group-discussion-timer/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://iscream2124.github.io/classroom-timer/ko/group-discussion-timer/"/>
@@ -654,7 +654,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/ko/class-meeting-timer/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://iscream2124.github.io/classroom-timer/ko/class-meeting-timer/"/>
@@ -662,7 +662,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/ko/reading-time-timer/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://iscream2124.github.io/classroom-timer/ko/reading-time-timer/"/>
@@ -670,7 +670,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/ko/pe-jumprope-timer/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://iscream2124.github.io/classroom-timer/ko/pe-jumprope-timer/"/>
@@ -678,7 +678,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/ko/play-time-timer/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://iscream2124.github.io/classroom-timer/ko/play-time-timer/"/>
@@ -686,7 +686,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/ko/parent-conference-timer/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://iscream2124.github.io/classroom-timer/ko/parent-conference-timer/"/>
@@ -694,7 +694,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/ko/vacation-ceremony-timer/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://iscream2124.github.io/classroom-timer/ko/vacation-ceremony-timer/"/>
@@ -702,7 +702,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/ko/performance-assessment-timer/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://iscream2124.github.io/classroom-timer/ko/performance-assessment-timer/"/>
@@ -710,7 +710,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/ko/30-second-countdown/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://iscream2124.github.io/classroom-timer/ko/30-second-countdown/"/>
@@ -718,7 +718,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/ko/10-second-countdown/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://iscream2124.github.io/classroom-timer/ko/10-second-countdown/"/>
@@ -726,7 +726,7 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/privacy/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://iscream2124.github.io/classroom-timer/privacy/"/>
@@ -735,11 +735,29 @@
   </url>
   <url>
     <loc>https://iscream2124.github.io/classroom-timer/ko/privacy/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://iscream2124.github.io/classroom-timer/privacy/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://iscream2124.github.io/classroom-timer/ko/privacy/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://iscream2124.github.io/classroom-timer/privacy/"/>
+  </url>
+  <url>
+    <loc>https://iscream2124.github.io/classroom-timer/about/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://iscream2124.github.io/classroom-timer/about/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://iscream2124.github.io/classroom-timer/ko/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://iscream2124.github.io/classroom-timer/about/"/>
+  </url>
+  <url>
+    <loc>https://iscream2124.github.io/classroom-timer/ko/about/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://iscream2124.github.io/classroom-timer/about/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://iscream2124.github.io/classroom-timer/ko/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://iscream2124.github.io/classroom-timer/about/"/>
   </url>
 </urlset>
